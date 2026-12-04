@@ -1,13 +1,18 @@
 import { useState } from 'react';
 import { AuditCtaSection } from './components/AuditCtaSection';
 import { BookingModal } from './components/BookingModal';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { FounderProofSection } from './components/FounderProofSection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { calculateLtvMetrics } from './components/LtvSimulator';
+import { MeetFounderSection } from './components/MeetFounderSection';
+import { PainPointsSection } from './components/PainPointsSection';
 import { PlaybookDetailModal } from './components/PlaybookDetailModal';
 import { RoleSwitcher } from './components/RoleSwitcher';
+import { WhoWeWorkWithSection } from './components/WhoWeWorkWithSection';
 import { WorkflowBentoGrid } from './components/WorkflowBentoGrid';
 import type { DeEscalationStep, SampleAccount } from './data/retentionData';
 
@@ -72,12 +77,23 @@ export default function App() {
 
         <FounderProofSection />
 
+        <PainPointsSection />
+
         <WorkflowBentoGrid
           onSelectAccount={(account) => setSelectedAccount(account)}
           onSelectStep={(step) => setSelectedStep(step)}
+          onBookAuditClick={() => scrollToSection('audit')}
         />
 
         <RoleSwitcher />
+
+        <HowWeWorkSection onBookAuditClick={() => scrollToSection('audit')} />
+
+        <MeetFounderSection />
+
+        <WhoWeWorkWithSection />
+
+        <FaqSection />
 
         <AuditCtaSection onOpenBooking={() => setIsBookingOpen(true)} />
       </main>
