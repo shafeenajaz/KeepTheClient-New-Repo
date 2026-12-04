@@ -14,6 +14,7 @@ export default function App() {
   const [clients, setClients] = useState(24);
   const [retainer, setRetainer] = useState(4500);
   const [extraMonths, setExtraMonths] = useState(4);
+  const [hasSimulated, setHasSimulated] = useState(false);
 
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedAccount, setSelectedAccount] = useState<SampleAccount | null>(
@@ -41,9 +42,18 @@ export default function App() {
           clients={clients}
           retainer={retainer}
           extraMonths={extraMonths}
-          onClientsChange={setClients}
-          onRetainerChange={setRetainer}
-          onExtraMonthsChange={setExtraMonths}
+          onClientsChange={(value) => {
+            setClients(value);
+            setHasSimulated(true);
+          }}
+          onRetainerChange={(value) => {
+            setRetainer(value);
+            setHasSimulated(true);
+          }}
+          onExtraMonthsChange={(value) => {
+            setExtraMonths(value);
+            setHasSimulated(true);
+          }}
           onScheduleAuditClick={() => scrollToSection('audit')}
           onReadMethodClick={() => scrollToSection('playbooks')}
         />
@@ -72,6 +82,7 @@ export default function App() {
 
       <BookingModal
         isOpen={isBookingOpen}
+        hasSimulated={hasSimulated}
         simulatorValues={simulatorValues}
         onClose={() => setIsBookingOpen(false)}
       />

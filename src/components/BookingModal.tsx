@@ -3,6 +3,7 @@ import { formatUSD, type SimulatorValues } from './LtvSimulator';
 
 interface BookingModalProps {
   isOpen: boolean;
+  hasSimulated: boolean;
   simulatorValues: SimulatorValues;
   onClose: () => void;
 }
@@ -16,6 +17,7 @@ const TIME_SLOTS = [
 
 export function BookingModal({
   isOpen,
+  hasSimulated,
   simulatorValues,
   onClose,
 }: BookingModalProps) {
@@ -81,7 +83,7 @@ export function BookingModal({
         <header className="flex items-start justify-between gap-gutter-md">
           <div className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm text-light-primary">
-              25-Minute Retention Audit with Shafeen
+              15-Minute Retention Audit with Shafeen
             </span>
             <h3
               id="booking-modal-title"
@@ -104,32 +106,34 @@ export function BookingModal({
           </button>
         </header>
 
-        <div className="rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md grid grid-cols-3 gap-gutter-sm">
-          <div className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-sm text-light-on-surface-muted">
-              Clients
-            </span>
-            <span className="font-mono text-title-md text-light-on-surface tabular-nums">
-              {simulatorValues.clients}
-            </span>
+        {hasSimulated && (
+          <div className="rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md grid grid-cols-3 gap-gutter-sm">
+            <div className="flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-sm text-light-on-surface-muted">
+                Clients
+              </span>
+              <span className="font-mono text-title-md text-light-on-surface tabular-nums">
+                {simulatorValues.clients}
+              </span>
+            </div>
+            <div className="flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-sm text-light-on-surface-muted">
+                Avg Retainer
+              </span>
+              <span className="font-mono text-title-md text-light-on-surface tabular-nums">
+                {formatUSD(simulatorValues.retainer)}
+              </span>
+            </div>
+            <div className="flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-sm text-light-on-surface-muted">
+                +{simulatorValues.extraMonths} mo Upside
+              </span>
+              <span className="font-mono text-title-md text-light-primary tabular-nums">
+                +{formatUSD(simulatorValues.totalLift)}
+              </span>
+            </div>
           </div>
-          <div className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-sm text-light-on-surface-muted">
-              Avg Retainer
-            </span>
-            <span className="font-mono text-title-md text-light-on-surface tabular-nums">
-              {formatUSD(simulatorValues.retainer)}
-            </span>
-          </div>
-          <div className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-sm text-light-on-surface-muted">
-              +{simulatorValues.extraMonths} mo Upside
-            </span>
-            <span className="font-mono text-title-md text-light-primary tabular-nums">
-              +{formatUSD(simulatorValues.totalLift)}
-            </span>
-          </div>
-        </div>
+        )}
 
         {submitted ? (
           <div className="flex flex-col gap-gutter-md">
