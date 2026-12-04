@@ -1,0 +1,6 @@
+{
+  "name": "keeptheclient.co",
+  "description": "Turn 7-month retainers into 24+ month partnerships. Customer success scripts, tools, frameworks, and risk signals to grow agency client lifetime value.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

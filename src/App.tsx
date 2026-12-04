@@ -1,0 +1,80 @@
+import { useState } from 'react';
+import { AuditCtaSection } from './components/AuditCtaSection';
+import { BookingModal } from './components/BookingModal';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { HeroSection } from './components/HeroSection';
+import { calculateLtvMetrics } from './components/LtvSimulator';
+import { PlaybookDetailModal } from './components/PlaybookDetailModal';
+import { RoleSwitcher } from './components/RoleSwitcher';
+import { WorkflowBentoGrid } from './components/WorkflowBentoGrid';
+import type { DeEscalationStep, SampleAccount } from './data/retentionData';
+
+export default function App() {
+  const [clients, setClients] = useState(24);
+  const [retainer, setRetainer] = useState(4500);
+  const [extraMonths, setExtraMonths] = useState(4);
+
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [selectedAccount, setSelectedAccount] = useState<SampleAccount | null>(
+    null
+  );
+  const [selectedStep, setSelectedStep] = useState<DeEscalationStep | null>(
+    null
+  );
+
+  const simulatorValues = calculateLtvMetrics(clients, retainer, extraMonths);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
+      <Header onBookAuditClick={() => scrollToSection('audit')} />
+
+      <main id="top" className="flex-1">
+        <HeroSection
+          clients={clients}
+          retainer={retainer}
+          extraMonths={extraMonths}
+          onClientsChange={setClients}
+          onRetainerChange={setRetainer}
+          onExtraMonthsChange={setExtraMonths}
+          onScheduleAuditClick={() => scrollToSection('audit')}
+          onReadMethodClick={() => scrollToSection('playbooks')}
+        />
+
+        <WorkflowBentoGrid
+          onSelectAccount={(account) => setSelectedAccount(account)}
+          onSelectStep={(step) => setSelectedStep(step)}
+        />
+
+        <RoleSwitcher />
+
+        <AuditCtaSection onOpenBooking={() => setIsBookingOpen(true)} />
+      </main>
+
+      <Footer />
+
+      <PlaybookDetailModal
+        account={selectedAccount}
+        step={selectedStep}
+        onClose={() => {
+          setSelectedAccount(null);
+          setSelectedStep(null);
+        }}
+        onBookAudit={() => setIsBookingOpen(true)}
+      />
+
+      <BookingModal
+        isOpen={isBookingOpen}
+        simulatorValues={simulatorValues}
+        onClose={() => setIsBookingOpen(false)}
+      />
+    </div>
+  );
+}
