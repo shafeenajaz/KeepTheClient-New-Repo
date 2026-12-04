@@ -9,9 +9,9 @@ export function MeetFounderSection() {
   return (
     <section
       id="founder"
-      className="bg-light-surface-subtle border-y border-light-outline py-section-md md:py-section-lg scroll-mt-24"
+      className="bg-light-surface-subtle border-b border-light-outline py-12 md:py-14 scroll-mt-24"
     >
-      <div className="max-w-6xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         {/* Left Column: Founder Photograph & Attribution */}
         <div className="lg:col-span-4 flex flex-col items-center lg:items-start gap-gutter-md">
           {photoFailed ? (
@@ -83,7 +83,7 @@ export function MeetFounderSection() {
               href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-gutter-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline px-gutter-lg py-2.5 font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors duration-state-change ease-state-change whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              className="inline-flex items-center gap-gutter-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline px-gutter-lg py-2.5 font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
               <svg
                 className="w-4 h-4 fill-current shrink-0"

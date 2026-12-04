@@ -170,9 +170,9 @@ export function PlaybookDetailModal({
               onClose();
               onBookAudit();
             }}
-            className="rounded-full bg-light-primary px-gutter-lg py-2.5 font-label text-label-md text-light-on-primary hover:bg-light-primary-hover cursor-pointer whitespace-nowrap"
+            className="rounded-full bg-light-primary px-gutter-lg py-2.5 font-label text-label-md text-light-on-primary hover:bg-light-primary-hover transition-colors cursor-pointer whitespace-nowrap"
           >
-            See full playbooks on audit call
+            Book Your Free Retention Audit
           </button>
         </footer>
       </div>

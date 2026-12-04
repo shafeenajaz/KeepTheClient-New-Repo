@@ -26,9 +26,9 @@ export function FounderProofSection() {
   return (
     <section
       id="results"
-      className="bg-light-surface-subtle border-y border-light-outline py-section-sm md:py-section-md scroll-mt-24"
+      className="bg-light-surface-subtle border-y border-light-outline py-10 md:py-12 scroll-mt-24"
     >
-      <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
+      <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-lg">
         <div className="max-w-2xl flex flex-col gap-gutter-sm">
           <span className="font-label text-label-md text-light-primary">
             Real Agency Experience. Proven Retention Results.

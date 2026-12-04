@@ -108,6 +108,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   .material-symbols-outlined {
     display: inline-block;
     width: 1em;

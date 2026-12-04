@@ -19,8 +19,9 @@ export function WorkflowBentoGrid({
   return (
     <section
       id="playbooks"
-      className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-section-md md:py-section-lg flex flex-col gap-gutter-xl scroll-mt-24"
+      className="bg-light-surface-subtle border-b border-light-outline py-12 md:py-14 scroll-mt-24"
     >
+      <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
       {/* Signature Offer Header */}
       <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-sm">
         <span className="font-label text-label-md tracking-[0.06em] uppercase text-light-on-surface-muted">
@@ -32,57 +33,172 @@ export function WorkflowBentoGrid({
         </h2>
 
         <p className="font-headline text-title-lg text-light-on-surface text-balance">
-          Your agency&apos;s complete customer success infrastructure, built and
+          Your agency&apos;s complete client retention systems, built and
           installed for you.
         </p>
 
         <p className="font-body text-body-lg text-light-on-surface-muted text-pretty max-w-2xl">
-          We work directly with your agency to build, implement, and optimize
-          the customer success systems that keep clients longer, generate more
-          revenue from existing accounts, and make your agency easier to scale.
+          We work directly with your team to build and install the client
+          retention systems that keep clients longer, generate more upsells and
+          referrals, and make your agency easier to scale.
         </p>
       </div>
 
-      {/* Deliverables Subheading + Bento Grid */}
+      {/* Deliverables Subheading + 3x2 Uniform Grid */}
       <div className="flex flex-col gap-gutter-lg">
         <h3 className="font-headline text-title-lg md:text-[24px] md:leading-[32px] text-light-on-surface text-center">
           What&apos;s Included in Your Install
         </h3>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-          {/* Bento Card 1: Weekly Account Health Scoring System (7 cols) */}
-          <article
-            data-component-id="card-bento-wide"
-            data-component-type="card"
-            data-component-variant="elevated"
-            className="lg:col-span-7 h-full rounded-lg bg-light-surface border border-light-outline p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg"
-          >
-            <header className="flex flex-col gap-gutter-xs">
-              <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-                <h4 className="font-headline text-title-lg text-light-on-surface">
-                  Weekly Account Health Scoring System
-                </h4>
-                <span className="font-mono text-mono-md text-light-primary shrink-0">
-                  45-day early warning
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          {/* 01. Customer Journey */}
+          <article className="h-full rounded-lg bg-light-surface border border-light-outline shadow-[0_2px_10px_-4px_rgba(17,24,39,0.06)] p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div className="flex flex-col gap-gutter-sm">
+              <div className="flex items-center justify-between gap-gutter-sm">
+                <span className="font-display text-label-lg font-bold text-light-primary tabular-nums">
+                  01
+                </span>
+                <span
+                  className="w-8 h-8 rounded-sm bg-light-primary-tint text-light-primary inline-flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    route
+                  </span>
                 </span>
               </div>
-              <p className="font-body text-body-md text-light-on-surface-muted text-pretty">
-                We build and configure a 90-second weekly pulse inside your
-                workflow covering delivery pace, ROI perception, and stakeholder
-                depth—so silent risk surfaces before a cancellation email ever
-                lands.
-              </p>
-            </header>
 
-            <div className="rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md flex flex-col gap-gutter-sm">
-              {SAMPLE_ACCOUNTS.map((account, index) => {
-                const isLast = index === SAMPLE_ACCOUNTS.length - 1;
+              <h4 className="font-headline text-title-lg text-light-on-surface">
+                Customer Journey
+              </h4>
+
+              <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                Give every client a clear path from onboarding through
+                renewal—keeping expectations aligned and proving your value at
+                every step.
+              </p>
+            </div>
+
+            <div className="rounded-md bg-light-surface-subtle border border-light-outline p-3 flex items-center justify-between gap-1 text-label-sm">
+              <span className="font-label text-light-on-surface">Onboard</span>
+              <span
+                className="material-symbols-outlined text-[14px] text-light-on-surface-muted"
+                aria-hidden="true"
+              >
+                arrow_forward
+              </span>
+              <span className="font-label text-light-primary">Early Win</span>
+              <span
+                className="material-symbols-outlined text-[14px] text-light-on-surface-muted"
+                aria-hidden="true"
+              >
+                arrow_forward
+              </span>
+              <span className="font-label text-light-on-surface">Check-In</span>
+              <span
+                className="material-symbols-outlined text-[14px] text-light-on-surface-muted"
+                aria-hidden="true"
+              >
+                arrow_forward
+              </span>
+              <span className="font-label text-light-primary">Renew</span>
+            </div>
+          </article>
+
+          {/* 02. Doubt Busting */}
+          <article className="h-full rounded-lg bg-light-surface border border-light-outline shadow-[0_2px_10px_-4px_rgba(17,24,39,0.06)] p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div className="flex flex-col gap-gutter-sm">
+              <div className="flex items-center justify-between gap-gutter-sm">
+                <span className="font-display text-label-lg font-bold text-light-primary tabular-nums">
+                  02
+                </span>
+                <span
+                  className="w-8 h-8 rounded-sm bg-light-primary-tint text-light-primary inline-flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    verified_user
+                  </span>
+                </span>
+              </div>
+
+              <h4 className="font-headline text-title-lg text-light-on-surface">
+                Doubt Busting
+              </h4>
+
+              <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                Catch client doubts early, keep confidence high when results
+                take time, and stop preventable cancellations before they
+                happen.
+              </p>
+            </div>
+
+            <div className="rounded-md bg-light-surface-subtle border border-light-outline p-2.5 grid grid-cols-3 gap-1.5">
+              {DE_ESCALATION_STEPS.map((item, idx) => {
+                const shortTitles = ['Align', 'Reset', 'Re-anchor'];
+                return (
+                  <button
+                    key={item.step}
+                    type="button"
+                    onClick={() => onSelectStep(item)}
+                    className="rounded-sm bg-light-surface border border-light-outline px-2 py-1.5 text-center cursor-pointer transition-colors hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+                  >
+                    <span
+                      className={`font-label text-label-sm block ${
+                        item.highlighted
+                          ? 'text-light-primary'
+                          : 'text-light-on-surface'
+                      }`}
+                    >
+                      {shortTitles[idx] ?? item.title}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </article>
+
+          {/* 03. Client Health Scores */}
+          <article className="h-full rounded-lg bg-light-surface border border-light-outline shadow-[0_2px_10px_-4px_rgba(17,24,39,0.06)] p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div className="flex flex-col gap-gutter-sm">
+              <div className="flex items-center justify-between gap-gutter-sm">
+                <span className="font-display text-label-lg font-bold text-light-primary tabular-nums">
+                  03
+                </span>
+                <span
+                  className="w-8 h-8 rounded-sm bg-light-primary-tint text-light-primary inline-flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    monitoring
+                  </span>
+                </span>
+              </div>
+
+              <h4 className="font-headline text-title-lg text-light-on-surface">
+                Client Health Scores
+              </h4>
+
+              <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                Spot at-risk clients weeks before they ask to cancel, so your
+                team has time to step in and save the account.
+              </p>
+            </div>
+
+            <div className="rounded-md bg-light-surface-subtle border border-light-outline p-2.5 flex flex-col gap-1.5">
+              {SAMPLE_ACCOUNTS.map((account) => {
                 const dotClass =
                   account.tier === 'healthy'
                     ? 'bg-light-primary'
                     : account.tier === 'watch'
                       ? 'bg-light-on-surface-muted'
                       : 'bg-light-on-surface';
+                const statusText =
+                  account.tier === 'healthy'
+                    ? 'Healthy'
+                    : account.tier === 'watch'
+                      ? 'Watch'
+                      : 'At Risk';
                 const badgeClass =
                   account.tier === 'healthy'
                     ? 'bg-light-primary-tint text-light-on-primary-tint'
@@ -95,307 +211,158 @@ export function WorkflowBentoGrid({
                     key={account.id}
                     type="button"
                     onClick={() => onSelectAccount(account)}
-                    className={`w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm cursor-pointer rounded-sm px-1.5 -mx-1.5 transition-colors duration-state-change ease-state-change hover:bg-light-surface-muted/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${
-                      isLast
-                        ? 'pt-1 pb-1'
-                        : 'py-2 border-b border-light-outline'
-                    }`}
+                    className="w-full text-left flex items-center justify-between gap-2 px-1.5 py-1 rounded-sm cursor-pointer hover:bg-light-surface-muted/60 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
                   >
-                    <div className="flex items-center gap-gutter-sm min-w-0">
+                    <div className="flex items-center gap-2 min-w-0">
                       <span
-                        className={`inline-block w-2.5 h-2.5 rounded-full shrink-0 ${dotClass}`}
+                        className={`inline-block w-2 h-2 rounded-full shrink-0 ${dotClass}`}
                         aria-hidden="true"
                       />
-                      <span className="font-label text-label-lg text-light-on-surface">
+                      <span className="font-label text-label-sm text-light-on-surface truncate">
                         {account.name}
                       </span>
                     </div>
-                    <div className="flex items-center gap-gutter-md shrink-0">
-                      <span className="font-mono text-mono-md text-light-on-surface-muted tabular-nums">
-                        {account.retainer}
-                      </span>
-                      <span
-                        className={`rounded-full px-gutter-sm py-1 font-label text-label-sm whitespace-nowrap ${badgeClass}`}
-                      >
-                        {account.statusLabel}
-                      </span>
-                    </div>
+                    <span
+                      className={`rounded-full px-2 py-0.5 font-label text-[11px] whitespace-nowrap shrink-0 ${badgeClass}`}
+                    >
+                      {statusText}
+                    </span>
                   </button>
                 );
               })}
             </div>
           </article>
 
-          {/* Bento Card 2: 90-Day Quick-Win Onboarding System (5 cols) */}
-          <article
-            data-component-id="card-bento-narrow"
-            data-component-type="card"
-            data-component-variant="action"
-            className="lg:col-span-5 h-full rounded-lg bg-light-surface-subtle border border-light-outline p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg"
-          >
-            <header className="flex flex-col gap-gutter-xs">
+          {/* 04. Upsells & Account Expansion */}
+          <article className="h-full rounded-lg bg-light-surface border border-light-outline shadow-[0_2px_10px_-4px_rgba(17,24,39,0.06)] p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div className="flex flex-col gap-gutter-sm">
+              <div className="flex items-center justify-between gap-gutter-sm">
+                <span className="font-display text-label-lg font-bold text-light-primary tabular-nums">
+                  04
+                </span>
+                <span
+                  className="w-8 h-8 rounded-sm bg-light-primary-tint text-light-primary inline-flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    trending_up
+                  </span>
+                </span>
+              </div>
+
               <h4 className="font-headline text-title-lg text-light-on-surface">
-                90-Day Quick-Win Onboarding System
+                Upsells &amp; Account Expansion
               </h4>
-              <p className="font-body text-body-md text-light-on-surface-muted text-pretty">
-                We map and install a structured 90-day onboarding sprint inside
-                your delivery process—aligning executive sponsors around early
-                measurable wins by day 30.
+
+              <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                Turn client wins into a repeatable process for pitching and
+                closing upsells with the clients you already have.
               </p>
-            </header>
+            </div>
 
-            <ul className="flex flex-col gap-gutter-sm">
-              <li className="flex items-center gap-gutter-sm">
-                <span
-                  className="material-symbols-outlined text-title-md text-light-primary shrink-0"
-                  aria-hidden="true"
-                >
-                  check_circle
-                </span>
-                <span className="font-body text-body-sm text-light-on-surface">
-                  Day 07 · Executive KPI alignment call
-                </span>
-              </li>
-              <li className="flex items-center gap-gutter-sm">
-                <span
-                  className="material-symbols-outlined text-title-md text-light-primary shrink-0"
-                  aria-hidden="true"
-                >
-                  check_circle
-                </span>
-                <span className="font-body text-body-sm text-light-on-surface">
-                  Day 30 · First measurable quick-win recap
-                </span>
-              </li>
-              <li className="flex items-center gap-gutter-sm">
-                <span
-                  className="material-symbols-outlined text-title-md text-light-primary shrink-0"
-                  aria-hidden="true"
-                >
-                  check_circle
-                </span>
-                <span className="font-body text-body-sm text-light-on-surface">
-                  Day 60 · Stakeholder pulse &amp; roadmap lock
-                </span>
-              </li>
-              <li className="flex items-center gap-gutter-sm">
-                <span
-                  className="material-symbols-outlined text-title-md text-light-primary shrink-0"
-                  aria-hidden="true"
-                >
-                  check_circle
-                </span>
-                <span className="font-body text-body-sm text-light-on-surface">
-                  Day 90 · Renewal lock &amp; expansion anchor
-                </span>
-              </li>
-            </ul>
-
-            <footer className="pt-gutter-sm border-t border-light-outline flex items-center justify-between">
-              <span className="font-mono text-mono-md text-light-primary">
-                Installed in your workflow
-              </span>
-              <span className="font-label text-label-md text-light-on-surface-muted">
-                Onboarding
-              </span>
-            </footer>
-          </article>
-
-          {/* Bento Card 3: Systematic Referral & Review Engine (5 cols) */}
-          <article
-            data-component-id="card-bento-narrow"
-            data-component-type="card"
-            data-component-variant="action"
-            className="lg:col-span-5 h-full rounded-lg bg-light-surface-subtle border border-light-outline p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg"
-          >
-            <header className="flex flex-col gap-gutter-xs">
-              <h4 className="font-headline text-title-lg text-light-on-surface">
-                Systematic Referral &amp; Review Engine
-              </h4>
-              <p className="font-body text-body-md text-light-on-surface-muted text-pretty">
-                We build and embed timed advocacy workflows into your client
-                milestones—so your team captures warm referrals, testimonials,
-                and verified reviews by design.
-              </p>
-            </header>
-
-            <div className="rounded-md bg-light-surface border border-light-outline p-gutter-md flex items-center justify-between gap-gutter-md">
-              <div className="flex flex-col gap-gutter-xs">
+            <div className="rounded-md bg-light-surface-subtle border border-light-outline p-3 flex items-center justify-between gap-gutter-sm">
+              <div className="flex flex-col gap-0.5">
                 <span className="font-label text-label-sm text-light-on-surface-muted">
-                  Installed Milestone Trigger
+                  Core Retainer
                 </span>
-                <span className="font-mono text-title-lg font-bold text-light-primary">
-                  Advocacy on autopilot
+                <span className="font-label text-label-md text-light-primary">
+                  Client Win → Next Offer
                 </span>
               </div>
               <span
-                className="material-symbols-outlined text-headline-lg text-light-primary shrink-0"
+                className="material-symbols-outlined text-title-lg text-light-primary shrink-0"
                 aria-hidden="true"
               >
                 north_east
               </span>
             </div>
-
-            <footer className="pt-gutter-sm border-t border-light-outline flex items-center justify-between">
-              <span className="font-mono text-mono-md text-light-primary">
-                Built around client wins
-              </span>
-              <span className="font-label text-label-md text-light-on-surface-muted">
-                Advocacy
-              </span>
-            </footer>
           </article>
 
-          {/* Bento Card 4: Account De-Escalation Protocol (7 cols) */}
-          <article
-            data-component-id="card-bento-wide"
-            data-component-type="card"
-            data-component-variant="elevated"
-            className="lg:col-span-7 h-full rounded-lg bg-light-surface border border-light-outline p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg"
-          >
-            <header className="flex flex-col gap-gutter-xs">
-              <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-                <h4 className="font-headline text-title-lg text-light-on-surface">
-                  Account De-Escalation Protocol
-                </h4>
-                <span className="font-mono text-mono-md text-light-primary shrink-0">
-                  14-day save sprint
+          {/* 05. Client Advocacy */}
+          <article className="h-full rounded-lg bg-light-surface border border-light-outline shadow-[0_2px_10px_-4px_rgba(17,24,39,0.06)] p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div className="flex flex-col gap-gutter-sm">
+              <div className="flex items-center justify-between gap-gutter-sm">
+                <span className="font-display text-label-lg font-bold text-light-primary tabular-nums">
+                  05
+                </span>
+                <span
+                  className="w-8 h-8 rounded-sm bg-light-primary-tint text-light-primary inline-flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    reviews
+                  </span>
                 </span>
               </div>
-              <p className="font-body text-body-md text-light-on-surface-muted text-pretty">
-                We install a calm, repeatable save-sprint workflow for tense
-                accounts—custom-built around your agency&apos;s retainers so
-                reps resolve scope or results pushback without improvising.
-              </p>
-            </header>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-              {DE_ESCALATION_STEPS.map((item) => (
-                <button
-                  key={item.step}
-                  type="button"
-                  onClick={() => onSelectStep(item)}
-                  className="text-left rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-muted/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+              <h4 className="font-headline text-title-lg text-light-on-surface">
+                Client Advocacy
+              </h4>
+
+              <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                Turn satisfied clients into a consistent source of referrals,
+                reviews, and testimonials.
+              </p>
+            </div>
+
+            <div className="rounded-md bg-light-surface-subtle border border-light-outline p-3 flex items-center justify-between gap-2">
+              {['Referrals', 'Reviews', 'Testimonials'].map((label) => (
+                <div
+                  key={label}
+                  className="flex items-center gap-1 min-w-0"
                 >
-                  <span className="font-label text-label-sm text-light-on-surface-muted">
-                    {item.step}
-                  </span>
                   <span
-                    className={`font-headline text-title-md ${
-                      item.highlighted
-                        ? 'text-light-primary'
-                        : 'text-light-on-surface'
-                    }`}
+                    className="material-symbols-outlined text-[15px] text-light-primary shrink-0"
+                    aria-hidden="true"
                   >
-                    {item.title}
+                    check_circle
                   </span>
-                </button>
+                  <span className="font-label text-label-sm text-light-on-surface truncate">
+                    {label}
+                  </span>
+                </div>
               ))}
             </div>
           </article>
 
-          {/* Bento Card 5: Management Escalation Architecture (5 cols) */}
-          <article
-            data-component-id="card-bento-narrow"
-            data-component-type="card"
-            data-component-variant="action"
-            className="lg:col-span-5 h-full rounded-lg bg-light-surface-subtle border border-light-outline p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg"
-          >
-            <header className="flex flex-col gap-gutter-xs">
+          {/* 06. Customer Success Team Enablement */}
+          <article className="h-full rounded-lg bg-light-surface border border-light-outline shadow-[0_2px_10px_-4px_rgba(17,24,39,0.06)] p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div className="flex flex-col gap-gutter-sm">
+              <div className="flex items-center justify-between gap-gutter-sm">
+                <span className="font-display text-label-lg font-bold text-light-primary tabular-nums">
+                  06
+                </span>
+                <span
+                  className="w-8 h-8 rounded-sm bg-light-primary-tint text-light-primary inline-flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  <span className="material-symbols-outlined text-[18px]">
+                    groups
+                  </span>
+                </span>
+              </div>
+
               <h4 className="font-headline text-title-lg text-light-on-surface">
-                Management Escalation Architecture
+                Customer Success Team Enablement
               </h4>
-              <p className="font-body text-body-md text-light-on-surface-muted text-pretty">
-                We configure clear red-flag triggers and executive handoff
-                briefs directly inside your team&apos;s tools—so leadership
-                steps in early with full context.
+
+              <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                Give your team the training, scripts, and processes to retain
+                and grow clients without relying on you.
               </p>
-            </header>
+            </div>
 
-            <ul className="flex flex-col gap-gutter-sm">
-              <li className="flex items-center gap-gutter-sm">
-                <span
-                  className="material-symbols-outlined text-title-md text-light-primary shrink-0"
-                  aria-hidden="true"
+            <div className="rounded-md bg-light-surface-subtle border border-light-outline p-2.5 grid grid-cols-2 gap-1.5">
+              {['Training', 'Scripts', 'Tools', 'Processes'].map((item) => (
+                <div
+                  key={item}
+                  className="rounded-sm bg-light-surface border border-light-outline px-2.5 py-1 text-center"
                 >
-                  flag
-                </span>
-                <span className="font-body text-body-sm text-light-on-surface">
-                  Two missed check-ins or silent sponsor alerts
-                </span>
-              </li>
-              <li className="flex items-center gap-gutter-sm">
-                <span
-                  className="material-symbols-outlined text-title-md text-light-primary shrink-0"
-                  aria-hidden="true"
-                >
-                  flag
-                </span>
-                <span className="font-body text-body-sm text-light-on-surface">
-                  48-hour executive rescue brief configured for leadership
-                </span>
-              </li>
-            </ul>
-
-            <footer className="pt-gutter-sm border-t border-light-outline flex items-center justify-between">
-              <span className="font-mono text-mono-md text-light-primary">
-                Proactive founder visibility
-              </span>
-              <span className="font-label text-label-md text-light-on-surface-muted">
-                Escalation
-              </span>
-            </footer>
-          </article>
-
-          {/* Bento Card 6: Account Health Scorecard (7 cols) */}
-          <article
-            data-component-id="card-bento-wide"
-            data-component-type="card"
-            data-component-variant="elevated"
-            className="lg:col-span-7 h-full rounded-lg bg-light-surface border border-light-outline p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg"
-          >
-            <header className="flex flex-col gap-gutter-xs">
-              <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-                <h4 className="font-headline text-title-lg text-light-on-surface">
-                  Account Health Scorecard
-                </h4>
-                <span className="font-mono text-mono-md text-light-primary shrink-0">
-                  90-sec weekly pulse
-                </span>
-              </div>
-              <p className="font-body text-body-md text-light-on-surface-muted text-pretty">
-                We implement a standardized scoring system across your customer
-                success team—tracking delivery velocity, perceived ROI, and
-                executive sponsor depth so nothing lives only in a rep&apos;s
-                head.
-              </p>
-            </header>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-              <div className="rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-sm text-light-on-surface-muted">
-                  Delivery Pace
-                </span>
-                <span className="font-mono text-title-lg text-light-on-surface tabular-nums">
-                  96 / 100
-                </span>
-              </div>
-              <div className="rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-sm text-light-on-surface-muted">
-                  ROI Perception
-                </span>
-                <span className="font-mono text-title-lg text-light-primary tabular-nums">
-                  88 / 100
-                </span>
-              </div>
-              <div className="rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-sm text-light-on-surface-muted">
-                  Sponsor Depth
-                </span>
-                <span className="font-mono text-title-lg text-light-on-surface tabular-nums">
-                  62 / 100
-                </span>
-              </div>
+                  <span className="font-label text-label-sm text-light-on-surface">
+                    {item}
+                  </span>
+                </div>
+              ))}
             </div>
           </article>
         </div>
@@ -415,7 +382,7 @@ export function WorkflowBentoGrid({
               e.preventDefault();
               onBookAuditClick();
             }}
-            className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg hover:bg-light-primary-hover transition-colors duration-state-change ease-state-change whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg hover:bg-light-primary-hover transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
             <span>Book Your Free Retention Audit</span>
           </a>
@@ -425,6 +392,7 @@ export function WorkflowBentoGrid({
             your agency&apos;s client LTV.
           </p>
         </div>
+      </div>
       </div>
     </section>
   );

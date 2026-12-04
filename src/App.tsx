@@ -11,7 +11,6 @@ import { calculateLtvMetrics } from './components/LtvSimulator';
 import { MeetFounderSection } from './components/MeetFounderSection';
 import { PainPointsSection } from './components/PainPointsSection';
 import { PlaybookDetailModal } from './components/PlaybookDetailModal';
-import { RoleSwitcher } from './components/RoleSwitcher';
 import { WhoWeWorkWithSection } from './components/WhoWeWorkWithSection';
 import { WorkflowBentoGrid } from './components/WorkflowBentoGrid';
 import type { DeEscalationStep, SampleAccount } from './data/retentionData';
@@ -46,7 +45,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
+    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface overflow-x-clip">
       <Header onBookAuditClick={() => scrollToSection('audit')} />
 
       <main id="top" className="flex-1">
@@ -85,9 +84,7 @@ export default function App() {
           onBookAuditClick={() => scrollToSection('audit')}
         />
 
-        <RoleSwitcher />
-
-        <HowWeWorkSection onBookAuditClick={() => scrollToSection('audit')} />
+        <HowWeWorkSection />
 
         <MeetFounderSection />
 

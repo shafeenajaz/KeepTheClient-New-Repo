@@ -6,10 +6,10 @@ interface AuditCtaSectionProps {
 }
 
 const CALL_TAKEAWAYS = [
-  "Identify what's causing your clients to leave earlier than they should.",
-  'Uncover how much additional revenue you could generate from your existing clients.',
-  'Identify gaps in your current customer journey and retention processes.',
-  'Walk away with actionable next steps to increase your client LTV.',
+  'Spot why clients are leaving earlier than they should.',
+  'See how much more revenue you can make from existing clients.',
+  'Find the gaps in your onboarding and regular client check-ins.',
+  'Walk away with clear next steps to boost your client LTV.',
 ];
 
 export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
@@ -18,9 +18,10 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
   return (
     <section
       id="audit"
-      className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-section-md md:py-section-lg scroll-mt-24"
+      className="bg-light-surface py-12 md:py-16 scroll-mt-24"
     >
-      <div className="rounded-lg bg-light-surface border border-light-outline overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+        <div className="rounded-lg bg-light-surface border border-light-primary/35 shadow-[0_14px_40px_-14px_rgba(6,95,70,0.16)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {/* Left Column: Editorial Headline, Bio & Primary CTA */}
         <div className="lg:col-span-7 p-gutter-lg md:p-gutter-xl lg:p-12 flex flex-col justify-between gap-gutter-xl">
           <div className="flex flex-col gap-gutter-md">
@@ -33,16 +34,15 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
             </h2>
 
             <p className="font-body text-body-lg text-light-on-surface-muted text-pretty max-w-xl">
-              Book a one-on-one retention audit with Shafeen to uncover hidden
-              revenue opportunities within your existing client base.
+              Book a 1-on-1 retention audit with Shafeen to see how you can make
+              more from the clients you already have.
             </p>
 
             <p className="font-body text-body-md text-light-on-surface-muted text-pretty max-w-xl">
-              Drawing on 5+ years of hands-on customer success experience across
-              multiple industries, Shafeen will help you identify gaps in your
-              retention strategy and build an actionable plan to increase client
-              LTV, reduce churn, and scale without constantly chasing new
-              clients.
+              With 5+ years of hands-on customer success experience across
+              industries, Shafeen will help you spot where clients are churning,
+              fix the gaps, and build a clear plan to grow client LTV without
+              constantly chasing new clients.
             </p>
           </div>
 
@@ -53,10 +53,10 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
               data-component-id="button-audit-cta"
               data-component-type="button"
               data-component-variant="primary"
-              className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg hover:bg-light-primary-hover transition-colors duration-state-change ease-state-change whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg hover:bg-light-primary-hover transition-colors whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
               <span className="font-label text-label-lg">
-                Book My Free Retention Audit
+                Book Your Free Retention Audit
               </span>
               <span
                 className="material-symbols-outlined text-title-lg"
@@ -65,11 +65,15 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
                 arrow_forward
               </span>
             </button>
+
+            <span className="font-body text-body-sm text-light-on-surface-muted">
+              15 minutes · 1-on-1 · No obligation.
+            </span>
           </div>
         </div>
 
         {/* Right Column: Founder Card & Call Takeaways */}
-        <div className="lg:col-span-5 bg-light-surface-subtle border-t lg:border-t-0 lg:border-l border-light-outline p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div className="lg:col-span-5 bg-light-primary-tint/50 border-t lg:border-t-0 lg:border-l border-light-primary/15 p-gutter-lg md:p-gutter-xl flex flex-col justify-center gap-gutter-lg">
           <div className="flex items-center gap-gutter-md">
             {avatarFailed ? (
               <div
@@ -98,7 +102,7 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
             </div>
           </div>
 
-          <div className="pt-gutter-lg border-t border-light-outline flex flex-col gap-gutter-md">
+          <div className="pt-gutter-lg border-t border-light-primary/15 flex flex-col gap-gutter-md">
             <span className="font-label text-label-md text-light-on-surface">
               What we&apos;ll cover in 15 minutes
             </span>
@@ -119,10 +123,7 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
               ))}
             </ul>
           </div>
-
-          <div className="pt-gutter-md border-t border-light-outline font-label text-label-sm text-light-on-surface-muted">
-            15 min · 1-on-1 Video Call · No Obligation
-          </div>
+        </div>
         </div>
       </div>
     </section>

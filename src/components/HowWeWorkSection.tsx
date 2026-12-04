@@ -11,33 +11,29 @@ const PROCESS_STEPS: ProcessStep[] = [
     title: 'Diagnose',
     icon: 'troubleshoot',
     description:
-      'We analyze your existing customer journey, churn patterns, client feedback, and account management processes to identify the biggest opportunities to increase client LTV.',
+      'We review your onboarding, churn patterns, client feedback, and how your team manages accounts to find the fastest ways to boost client LTV.',
   },
   {
     number: '02',
     title: 'Build & Install',
     icon: 'build',
     description:
-      'We build and implement customized customer success systems, workflows, scripts, and frameworks around your agency, your team, and your clients.',
+      'We build and install custom retention systems, regular client check-ins, and call scripts tailored to your agency, your team, and your clients.',
   },
   {
     number: '03',
     title: 'Train & Optimize',
     icon: 'trending_up',
     description:
-      'We train your team to execute these systems, monitor key retention metrics, identify new opportunities, and continuously optimize your customer success operations.',
+      'We train your team to run the playbook, track retention metrics, spot upsell opportunities, and keep improving results over time.',
   },
 ];
 
-interface HowWeWorkSectionProps {
-  onBookAuditClick: () => void;
-}
-
-export function HowWeWorkSection({ onBookAuditClick }: HowWeWorkSectionProps) {
+export function HowWeWorkSection() {
   return (
     <section
       id="process"
-      className="bg-light-surface py-section-md md:py-section-lg scroll-mt-24"
+      className="bg-light-surface border-b border-light-outline py-12 md:py-14 scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
         {/* Centered Header */}
@@ -51,9 +47,9 @@ export function HowWeWorkSection({ onBookAuditClick }: HowWeWorkSectionProps) {
           </h2>
 
           <p className="font-body text-body-lg text-light-on-surface-muted text-pretty max-w-2xl">
-            From identifying gaps in your customer success operations to
-            building systems and training your team, we&apos;re your hands-on
-            partner throughout the entire process.
+            From finding where clients are slipping away to installing the
+            systems and training your team, we work alongside you from start to
+            finish.
           </p>
         </div>
 
@@ -108,24 +104,13 @@ export function HowWeWorkSection({ onBookAuditClick }: HowWeWorkSectionProps) {
           })}
         </div>
 
-        {/* Centered Closing Statement & CTA */}
-        <div className="max-w-2xl mx-auto text-center pt-gutter-lg border-t border-light-outline flex flex-col items-center gap-gutter-md">
+        {/* Centered Closing Statement */}
+        <div className="max-w-2xl mx-auto text-center pt-gutter-lg border-t border-light-outline">
           <p className="font-headline font-semibold text-title-lg text-light-on-surface text-balance">
             Our goal isn&apos;t to make your agency dependent on us. It&apos;s to
             build a customer success department that can consistently retain and
             grow your clients without relying on you.
           </p>
-
-          <a
-            href="#audit"
-            onClick={(e) => {
-              e.preventDefault();
-              onBookAuditClick();
-            }}
-            className="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg hover:bg-light-primary-hover transition-colors duration-state-change ease-state-change whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
-          >
-            <span>Book Your Free Retention Audit</span>
-          </a>
         </div>
       </div>
     </section>

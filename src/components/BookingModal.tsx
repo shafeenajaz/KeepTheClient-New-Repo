@@ -242,7 +242,7 @@ export function BookingModal({
                       key={slot}
                       type="button"
                       onClick={() => setSelectedSlot(slot)}
-                      className={`rounded-md border px-3 py-2 font-label text-label-sm text-left transition-colors duration-state-change ease-state-change cursor-pointer ${
+                      className={`rounded-md border px-3 py-2 font-label text-label-sm text-left transition-colors cursor-pointer ${
                         isActive
                           ? 'border-light-primary bg-light-primary-tint text-light-on-primary-tint'
                           : 'border-light-outline bg-light-surface-subtle text-light-on-surface-muted hover:text-light-on-surface'

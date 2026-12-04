@@ -92,7 +92,7 @@ export function LtvSimulator({
       data-component-id="card-elevated"
       data-component-type="card"
       data-component-variant="elevated"
-      className="rounded-lg bg-light-surface border border-light-outline p-gutter-lg flex flex-col gap-gutter-md"
+      className="rounded-lg bg-light-surface border border-light-primary/25 shadow-[0_12px_32px_-12px_rgba(17,24,39,0.08)] p-gutter-lg flex flex-col gap-gutter-md"
     >
       <header className="flex flex-col gap-gutter-xs">
         <h2 className="font-headline text-title-lg text-light-on-surface text-balance">
@@ -286,9 +286,9 @@ export function LtvSimulator({
             e.preventDefault();
             onBookAuditClick();
           }}
-          className="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-md hover:bg-light-primary-hover transition-colors duration-state-change ease-state-change whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+          className="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-md hover:bg-light-primary-hover transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
         >
-          <span>Book Your Free Retention Audit →</span>
+          <span>Book Your Free Retention Audit</span>
         </a>
 
         <p className="font-body text-[11px] leading-[15px] text-light-on-surface-muted text-center text-pretty">

@@ -17,14 +17,6 @@ const PAIN_POINTS: PainPoint[] = [
     text: 'You only find out clients are unhappy when they ask to cancel.',
   },
   {
-    icon: 'local_fire_department',
-    text: 'Your account managers spend more time firefighting than proactively managing clients.',
-  },
-  {
-    icon: 'shuffle',
-    text: 'Upsells and referrals happen by chance rather than by design.',
-  },
-  {
     icon: 'support_agent',
     text: "You're still personally involved in saving at-risk accounts.",
   },
@@ -34,24 +26,18 @@ export function PainPointsSection() {
   return (
     <section
       id="pain-points"
-      className="bg-[#FAFBFB] border-b border-light-outline py-section-sm md:py-section-md scroll-mt-24"
+      className="bg-light-surface border-b border-light-outline py-10 md:py-12 scroll-mt-24"
     >
-      <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl flex flex-col items-center gap-gutter-xl">
-        <div className="max-w-2xl text-center flex flex-col items-center gap-gutter-sm">
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-            Signing More Clients, but Your Agency Isn&apos;t Growing?
-          </h2>
-          <p className="font-body text-body-lg text-light-on-surface-muted text-pretty">
-            If any of these sound familiar, your biggest growth opportunity
-            might be sitting inside your existing client base.
-          </p>
-        </div>
+      <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl flex flex-col items-center gap-gutter-lg">
+        <h2 className="max-w-2xl text-center font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+          Signing More Clients, but Your Agency Isn&apos;t Growing?
+        </h2>
 
-        <ul className="w-full grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+        <ul className="w-full grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
           {PAIN_POINTS.map((item) => (
             <li
               key={item.text}
-              className="flex items-start gap-gutter-md py-1"
+              className="flex items-start gap-gutter-md py-0.5"
             >
               <span
                 className="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5"
@@ -66,17 +52,11 @@ export function PainPointsSection() {
           ))}
         </ul>
 
-        <div className="max-w-2xl text-center pt-gutter-md border-t border-light-outline flex flex-col gap-gutter-xs">
-          <p className="font-headline font-bold text-title-lg text-light-on-surface text-balance">
-            You don&apos;t necessarily have a client acquisition problem. You
-            might have a{' '}
-            <span className="text-light-primary">client retention problem</span>
-            .
-          </p>
-          <p className="font-headline font-bold text-title-md text-light-on-surface-muted text-pretty">
-            And spending more on client acquisition won&apos;t fix it.
-          </p>
-        </div>
+        <p className="max-w-2xl text-center pt-gutter-md border-t border-light-outline font-headline font-bold text-title-lg text-light-on-surface text-balance">
+          You don&apos;t necessarily have a client acquisition problem. You
+          might have a{' '}
+          <span className="text-light-primary">client retention problem</span>.
+        </p>
       </div>
     </section>
   );
