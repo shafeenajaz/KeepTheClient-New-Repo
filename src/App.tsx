@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AuditCtaSection } from './components/AuditCtaSection';
 import { BookingModal } from './components/BookingModal';
 import { Footer } from './components/Footer';
+import { FounderProofSection } from './components/FounderProofSection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { calculateLtvMetrics } from './components/LtvSimulator';
@@ -11,8 +12,9 @@ import { WorkflowBentoGrid } from './components/WorkflowBentoGrid';
 import type { DeEscalationStep, SampleAccount } from './data/retentionData';
 
 export default function App() {
-  const [clients, setClients] = useState(24);
-  const [retainer, setRetainer] = useState(4500);
+  const [clients, setClients] = useState(30);
+  const [retainer, setRetainer] = useState(3000);
+  const [currentLifespan, setCurrentLifespan] = useState(7);
   const [extraMonths, setExtraMonths] = useState(4);
   const [hasSimulated, setHasSimulated] = useState(false);
 
@@ -24,7 +26,12 @@ export default function App() {
     null
   );
 
-  const simulatorValues = calculateLtvMetrics(clients, retainer, extraMonths);
+  const simulatorValues = calculateLtvMetrics(
+    clients,
+    retainer,
+    currentLifespan,
+    extraMonths
+  );
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -41,6 +48,7 @@ export default function App() {
         <HeroSection
           clients={clients}
           retainer={retainer}
+          currentLifespan={currentLifespan}
           extraMonths={extraMonths}
           onClientsChange={(value) => {
             setClients(value);
@@ -50,6 +58,10 @@ export default function App() {
             setRetainer(value);
             setHasSimulated(true);
           }}
+          onCurrentLifespanChange={(value) => {
+            setCurrentLifespan(value);
+            setHasSimulated(true);
+          }}
           onExtraMonthsChange={(value) => {
             setExtraMonths(value);
             setHasSimulated(true);
@@ -57,6 +69,8 @@ export default function App() {
           onScheduleAuditClick={() => scrollToSection('audit')}
           onReadMethodClick={() => scrollToSection('playbooks')}
         />
+
+        <FounderProofSection />
 
         <WorkflowBentoGrid
           onSelectAccount={(account) => setSelectedAccount(account)}

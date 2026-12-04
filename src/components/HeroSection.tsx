@@ -3,9 +3,11 @@ import { LtvSimulator } from './LtvSimulator';
 interface HeroSectionProps {
   clients: number;
   retainer: number;
+  currentLifespan: number;
   extraMonths: number;
   onClientsChange: (value: number) => void;
   onRetainerChange: (value: number) => void;
+  onCurrentLifespanChange: (value: number) => void;
   onExtraMonthsChange: (value: number) => void;
   onScheduleAuditClick: () => void;
   onReadMethodClick: () => void;
@@ -14,9 +16,11 @@ interface HeroSectionProps {
 export function HeroSection({
   clients,
   retainer,
+  currentLifespan,
   extraMonths,
   onClientsChange,
   onRetainerChange,
+  onCurrentLifespanChange,
   onExtraMonthsChange,
   onScheduleAuditClick,
   onReadMethodClick,
@@ -38,8 +42,8 @@ export function HeroSection({
                 className="inline-block w-2 h-2 rounded-full bg-light-primary"
                 aria-hidden="true"
               />
-              <span className="font-label text-label-md">
-                Increase Your Average Client LTV
+              <span className="font-label text-label-md tracking-[0.03em]">
+                FOR RETAINER-BASED AGENCIES
               </span>
             </span>
           </div>
@@ -48,9 +52,11 @@ export function HeroSection({
             data-component-id="typography-display"
             data-component-type="typography"
             data-component-variant="display"
-            className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"
+            className="font-display text-[28px] leading-[34px] sm:text-[36px] sm:leading-[42px] md:text-[40px] md:leading-[46px] lg:text-[36px] lg:leading-[44px] xl:text-[44px] xl:leading-[50px] font-extrabold tracking-[-0.8px] xl:tracking-[-1.1px] text-light-on-surface"
           >
-            Turn 7-month retainers into 24+ month partnerships.
+            Keep Clients Longer.
+            <br className="hidden sm:inline" /> Make More From Every Client.
+            <br className="hidden sm:inline" /> Scale With Less Churn.
           </h1>
 
           <p
@@ -59,9 +65,9 @@ export function HeroSection({
             data-component-variant="body"
             className="font-body text-body-lg text-light-on-surface-muted max-w-prose text-pretty"
           >
-            Winning a new agency client costs 5x more than keeping one. We give
-            your customer success reps the exact scripts, tools, frameworks,
-            risk signals, and more to grow every account&apos;s lifetime value.
+            We help agency owners increase client lifetime value by installing
+            proven customer success systems that reduce churn, unlock expansion
+            revenue, and turn short-term retainers into long-term partnerships.
           </p>
 
           <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
@@ -110,10 +116,13 @@ export function HeroSection({
           <LtvSimulator
             clients={clients}
             retainer={retainer}
+            currentLifespan={currentLifespan}
             extraMonths={extraMonths}
             onClientsChange={onClientsChange}
             onRetainerChange={onRetainerChange}
+            onCurrentLifespanChange={onCurrentLifespanChange}
             onExtraMonthsChange={onExtraMonthsChange}
+            onBookAuditClick={onScheduleAuditClick}
           />
         </div>
       </div>

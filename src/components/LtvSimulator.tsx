@@ -1,6 +1,9 @@
+import { useState } from 'react';
+
 export interface SimulatorValues {
   clients: number;
   retainer: number;
+  currentLifespan: number;
   extraMonths: number;
   baseLtv: number;
   newLtv: number;
@@ -11,31 +14,45 @@ export interface SimulatorValues {
 interface LtvSimulatorProps {
   clients: number;
   retainer: number;
+  currentLifespan: number;
   extraMonths: number;
   onClientsChange: (value: number) => void;
   onRetainerChange: (value: number) => void;
+  onCurrentLifespanChange: (value: number) => void;
   onExtraMonthsChange: (value: number) => void;
+  onBookAuditClick: () => void;
 }
 
 export function formatUSD(n: number): string {
-  return '$' + n.toLocaleString('en-US');
+  return '$' + Math.max(0, Math.round(n)).toLocaleString('en-US');
+}
+
+export function formatPercent(n: number): string {
+  const rounded = Number(n.toFixed(1));
+  return `+${rounded.toLocaleString('en-US')}%`;
 }
 
 export function calculateLtvMetrics(
   clients: number,
   retainer: number,
+  currentLifespan: number,
   extraMonths: number
 ): SimulatorValues {
-  const baseMonths = 8;
-  const baseLtv = retainer * baseMonths;
-  const newLtv = retainer * (baseMonths + extraMonths);
-  const totalLift = clients * retainer * extraMonths;
-  const pctLift = Math.round((extraMonths / baseMonths) * 100);
+  const safeClients = Math.max(0, clients);
+  const safeRetainer = Math.max(0, retainer);
+  const safeLifespan = Math.max(1, currentLifespan);
+  const safeExtraMonths = Math.max(1, extraMonths);
+
+  const baseLtv = safeRetainer * safeLifespan;
+  const newLtv = safeRetainer * (safeLifespan + safeExtraMonths);
+  const totalLift = safeClients * safeRetainer * safeExtraMonths;
+  const pctLift = baseLtv > 0 ? ((newLtv - baseLtv) / baseLtv) * 100 : 0;
 
   return {
-    clients,
-    retainer,
-    extraMonths,
+    clients: safeClients,
+    retainer: safeRetainer,
+    currentLifespan: safeLifespan,
+    extraMonths: safeExtraMonths,
     baseLtv,
     newLtv,
     totalLift,
@@ -46,58 +63,59 @@ export function calculateLtvMetrics(
 export function LtvSimulator({
   clients,
   retainer,
+  currentLifespan,
   extraMonths,
   onClientsChange,
   onRetainerChange,
+  onCurrentLifespanChange,
   onExtraMonthsChange,
+  onBookAuditClick,
 }: LtvSimulatorProps) {
+  const [isEditingRetainer, setIsEditingRetainer] = useState(false);
+
   const { baseLtv, newLtv, totalLift, pctLift } = calculateLtvMetrics(
     clients,
     retainer,
+    currentLifespan,
     extraMonths
   );
 
-  const sliderRetainer = Math.min(15000, Math.max(1000, retainer));
+  const sliderRetainer = Math.min(15000, Math.max(500, retainer));
+  const retainerDisplay = isEditingRetainer
+    ? retainer === 0
+      ? ''
+      : String(retainer)
+    : retainer.toLocaleString('en-US');
 
   return (
     <article
       data-component-id="card-elevated"
       data-component-type="card"
       data-component-variant="elevated"
-      className="rounded-lg bg-light-surface border border-light-outline p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg"
+      className="rounded-lg bg-light-surface border border-light-outline p-gutter-lg flex flex-col gap-gutter-md"
     >
-      <header className="flex items-start justify-between gap-gutter-md">
-        <div className="flex flex-col gap-gutter-xs min-w-0">
-          <h2 className="font-headline text-title-lg text-light-on-surface">
-            Agency LTV Simulator
-          </h2>
-          <p className="font-body text-body-sm text-light-on-surface-muted">
-            Model what{' '}
-            <span className="font-medium text-light-on-surface">
-              +{extraMonths} {extraMonths === 1 ? 'month' : 'months'}
-            </span>{' '}
-            of retention adds to your bottom line.
-          </p>
-        </div>
-        <span
-          data-component-id="badge-numeric"
-          data-component-type="badge"
-          data-component-variant="numeric"
-          role="status"
-          className="inline-flex items-center justify-center rounded-full bg-light-primary-tint text-light-on-primary-tint px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0 tabular-nums whitespace-nowrap"
-        >
-          <span className="font-label text-label-sm">+{pctLift}% LTV</span>
-        </span>
+      <header className="flex flex-col gap-gutter-xs">
+        <h2 className="font-headline text-title-lg text-light-on-surface text-balance">
+          How Much Revenue Is Your Agency Leaving on the Table?
+        </h2>
+        <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
+          See what just{' '}
+          <span className="font-semibold text-light-primary tabular-nums">
+            +{extraMonths} {extraMonths === 1 ? 'month' : 'months'}
+          </span>{' '}
+          of client retention could mean for your agency.
+        </p>
       </header>
 
-      <div className="flex flex-col gap-gutter-md">
-        <div className="flex flex-col gap-gutter-xs">
+      <div className="flex flex-col gap-3">
+        {/* Input 1: Active Clients */}
+        <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between gap-gutter-sm">
             <label
               htmlFor="sim-clients"
               className="font-label text-label-md text-light-on-surface"
             >
-              Active retainer clients
+              Active Clients
             </label>
             <span className="font-mono text-mono-md text-light-on-surface tabular-nums">
               {clients}
@@ -106,47 +124,55 @@ export function LtvSimulator({
           <input
             id="sim-clients"
             type="range"
-            min={8}
-            max={60}
+            min={5}
+            max={150}
+            step={1}
             value={clients}
             onChange={(e) => onClientsChange(parseInt(e.target.value, 10))}
             className="w-full accent-light-primary cursor-pointer"
           />
         </div>
 
-        <div className="flex flex-col gap-gutter-xs">
+        {/* Input 2: Avg. Monthly Retainer */}
+        <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between gap-gutter-sm">
             <label
               htmlFor="sim-retainer-val"
               className="font-label text-label-md text-light-on-surface"
             >
-              Avg. monthly retainer
+              Avg. Monthly Retainer
             </label>
-            <div className="inline-flex items-center rounded-md border border-light-outline bg-light-surface-subtle px-2 py-0.5 focus-within:border-light-primary">
+            <div className="inline-flex items-center rounded-sm border border-light-outline bg-light-surface-subtle px-2 py-0.5 focus-within:border-light-primary">
               <span className="font-mono text-mono-md text-light-on-surface-muted">
                 $
               </span>
               <input
                 id="sim-retainer-val"
-                type="number"
-                min={0}
-                step={100}
-                value={retainer}
+                type="text"
+                inputMode="numeric"
+                value={retainerDisplay}
+                onFocus={() => setIsEditingRetainer(true)}
+                onBlur={() => setIsEditingRetainer(false)}
                 onChange={(e) => {
-                  const parsed = parseInt(e.target.value, 10);
-                  onRetainerChange(Number.isNaN(parsed) ? 0 : Math.max(0, parsed));
+                  const digitsOnly = e.target.value.replace(/[^0-9]/g, '');
+                  if (!digitsOnly) {
+                    onRetainerChange(0);
+                    return;
+                  }
+                  const parsed = parseInt(digitsOnly, 10);
+                  onRetainerChange(Math.min(1000000, Math.max(0, parsed)));
                 }}
                 aria-label="Average monthly retainer in dollars"
-                className="w-20 border-0 bg-transparent p-0 text-right font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:ring-0"
+                className="w-16 border-0 bg-transparent p-0 text-right font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:ring-0"
               />
             </div>
           </div>
           <input
             id="sim-retainer"
             type="range"
-            min={1000}
+            min={500}
             max={15000}
-            step={500}
+            step={100}
             value={sliderRetainer}
             onChange={(e) => onRetainerChange(parseInt(e.target.value, 10))}
             aria-label="Average monthly retainer slider"
@@ -154,23 +180,52 @@ export function LtvSimulator({
           />
         </div>
 
-        <div className="flex flex-col gap-gutter-xs">
+        {/* Input 3: Current Avg. Client Lifespan */}
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center justify-between gap-gutter-sm">
+            <label
+              htmlFor="sim-lifespan"
+              className="font-label text-label-md text-light-on-surface"
+            >
+              Current Avg. Client Lifespan
+            </label>
+            <span className="font-mono text-mono-md text-light-on-surface tabular-nums">
+              {currentLifespan} {currentLifespan === 1 ? 'mo' : 'mos'}
+            </span>
+          </div>
+          <input
+            id="sim-lifespan"
+            type="range"
+            min={1}
+            max={36}
+            step={1}
+            value={currentLifespan}
+            onChange={(e) =>
+              onCurrentLifespanChange(parseInt(e.target.value, 10))
+            }
+            className="w-full accent-light-primary cursor-pointer"
+          />
+        </div>
+
+        {/* Input 4: Extra Months Retained */}
+        <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between gap-gutter-sm">
             <label
               htmlFor="sim-months"
               className="font-label text-label-md text-light-on-surface"
             >
-              Extra months retained
+              Extra Months Retained
             </label>
             <span className="font-mono text-mono-md text-light-primary tabular-nums">
-              +{extraMonths} mo
+              +{extraMonths} {extraMonths === 1 ? 'mo' : 'mos'}
             </span>
           </div>
           <input
             id="sim-months"
             type="range"
             min={1}
-            max={8}
+            max={24}
+            step={1}
             value={extraMonths}
             onChange={(e) => onExtraMonthsChange(parseInt(e.target.value, 10))}
             className="w-full accent-light-primary cursor-pointer"
@@ -178,34 +233,68 @@ export function LtvSimulator({
         </div>
       </div>
 
-      <div className="rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md flex flex-col gap-gutter-md">
-        <div className="grid grid-cols-2 gap-gutter-md">
-          <div className="flex flex-col gap-gutter-xs min-w-0">
+      {/* Calculated Outputs */}
+      <div className="rounded-md bg-light-surface-subtle border border-light-outline p-3.5 flex flex-col gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+          <div className="flex flex-col gap-0.5 min-w-0">
             <span className="font-label text-label-sm text-light-on-surface-muted">
-              Baseline LTV
+              Current Client LTV
             </span>
-            <span className="font-mono text-title-lg text-light-on-surface tabular-nums">
+            <span className="font-mono text-title-md text-light-on-surface tabular-nums">
               {formatUSD(baseLtv)}
             </span>
           </div>
-          <div className="flex flex-col gap-gutter-xs min-w-0">
+
+          <div className="flex flex-col gap-0.5 min-w-0">
             <span className="font-label text-label-sm text-light-on-surface-muted">
-              Projected LTV
+              Projected Client LTV
             </span>
-            <span className="font-mono text-title-lg text-light-primary tabular-nums">
+            <span className="font-mono text-title-md text-light-on-surface tabular-nums">
               {formatUSD(newLtv)}
+            </span>
+          </div>
+
+          <div className="col-span-2 sm:col-span-1 flex flex-row sm:flex-col items-center sm:items-start justify-between sm:justify-start gap-0.5 min-w-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-light-outline">
+            <span className="font-label text-label-sm text-light-on-surface-muted">
+              LTV Increase (%)
+            </span>
+            <span className="font-mono text-title-md font-semibold text-light-primary tabular-nums">
+              {formatPercent(pctLift)}
             </span>
           </div>
         </div>
 
-        <div className="pt-gutter-sm border-t border-light-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div className="pt-2.5 border-t border-light-outline flex flex-wrap items-baseline justify-between gap-gutter-sm">
           <span className="font-label text-label-md text-light-on-surface">
-            Added revenue
+            Potential Additional Revenue
           </span>
-          <span className="font-mono text-mono-lg text-light-primary tabular-nums">
-            +{formatUSD(totalLift)}
+          <span className="font-mono text-mono-lg font-extrabold text-light-primary tabular-nums">
+            {formatUSD(totalLift)}
           </span>
         </div>
+      </div>
+
+      {/* CTA & Disclaimer */}
+      <div className="flex flex-col gap-2">
+        <p className="font-label text-label-md text-light-on-surface text-center">
+          Let&apos;s build a plan to capture this additional revenue.
+        </p>
+
+        <a
+          href="#audit"
+          onClick={(e) => {
+            e.preventDefault();
+            onBookAuditClick();
+          }}
+          className="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2.5 font-label text-label-md hover:bg-light-primary-hover transition-colors duration-state-change ease-state-change whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        >
+          <span>Book Your Free Retention Audit →</span>
+        </a>
+
+        <p className="font-body text-[11px] leading-[15px] text-light-on-surface-muted text-center text-pretty">
+          Illustrative projection assuming all selected clients stay for the
+          additional months at their current monthly retainer.
+        </p>
       </div>
     </article>
   );
