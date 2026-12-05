@@ -1,0 +1,98 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "keeptheclient.co Public Discovery Specification",
+    "version": "1.0.0",
+    "description": "Public web and agent-discovery resources for KeepTheClient (keeptheclient.co), a client retention partner for retainer-based agencies."
+  },
+  "servers": [
+    {
+      "url": "https://keeptheclient.co",
+      "description": "Production site"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "KeepTheClient homepage",
+        "description": "Returns HTML by default or Markdown when requested with Accept: text/markdown.",
+        "responses": {
+          "200": {
+            "description": "Homepage rendered in HTML or Markdown",
+            "content": {
+              "text/html": {},
+              "text/markdown": {}
+            }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "summary": "Markdown overview for AI agents",
+        "responses": {
+          "200": {
+            "description": "Markdown summary of KeepTheClient services, deliverables, process, and FAQ",
+            "content": {
+              "text/markdown": {}
+            }
+          }
+        }
+      }
+    },
+    "/sitemap.xml": {
+      "get": {
+        "summary": "XML sitemap",
+        "responses": {
+          "200": {
+            "description": "Sitemaps 0.9 XML document",
+            "content": {
+              "application/xml": {}
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/api-catalog": {
+      "get": {
+        "summary": "RFC 9727 API catalog",
+        "responses": {
+          "200": {
+            "description": "Linkset JSON document describing public resources",
+            "content": {
+              "application/linkset+json": {}
+            }
+          }
+        }
+      }
+    },
+    "/status.json": {
+      "get": {
+        "summary": "Service health status",
+        "responses": {
+          "200": {
+            "description": "Health check response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "pass"
+                    },
+                    "service": {
+                      "type": "string",
+                      "example": "keeptheclient.co"
+                    }
+                  },
+                  "required": ["status", "service"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

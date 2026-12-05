@@ -1,0 +1,19 @@
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </openapi.json>; rel="service-desc"; type="application/openapi+json", </llms.txt>; rel="service-doc"; type="text/markdown", </sitemap.xml>; rel="describedby"; type="application/xml"
+  Vary: Accept
+
+/index.html
+  Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </openapi.json>; rel="service-desc"; type="application/openapi+json", </llms.txt>; rel="service-doc"; type="text/markdown", </sitemap.xml>; rel="describedby"; type="application/xml"
+  Vary: Accept
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+
+/openapi.json
+  Content-Type: application/openapi+json
+
+/status.json
+  Content-Type: application/json
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json

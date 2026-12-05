@@ -1,0 +1,31 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://keeptheclient.co/",
+      "service-desc": [
+        {
+          "href": "https://keeptheclient.co/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://keeptheclient.co/llms.txt",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://keeptheclient.co/status.json",
+          "type": "application/json"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://keeptheclient.co/sitemap.xml",
+          "type": "application/xml"
+        }
+      ]
+    }
+  ]
+}
