@@ -72,6 +72,7 @@ export function LtvSimulator({
   onBookAuditClick,
 }: LtvSimulatorProps) {
   const [isEditingRetainer, setIsEditingRetainer] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   const { baseLtv, newLtv, totalLift, pctLift } = calculateLtvMetrics(
     clients,
@@ -87,6 +88,10 @@ export function LtvSimulator({
       : String(retainer)
     : retainer.toLocaleString('en-US');
 
+  const animateKey = hasInteracted
+    ? `${clients}-${retainer}-${currentLifespan}-${extraMonths}`
+    : 'initial';
+
   return (
     <article
       data-component-id="card-elevated"
@@ -99,15 +104,28 @@ export function LtvSimulator({
           How Much More Could Your Existing Clients Be Worth?
         </h2>
         <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
-          See what just{' '}
+          Adjust the sliders below to match your agency and see how much more
+          revenue you could generate by keeping your clients just{' '}
           <span className="font-semibold text-light-primary tabular-nums">
-            +{extraMonths} {extraMonths === 1 ? 'month' : 'months'}
+            {extraMonths} {extraMonths === 1 ? 'month' : 'months'}
           </span>{' '}
-          of client retention could mean for your agency.
+          longer.
         </p>
       </header>
 
       <div className="flex flex-col gap-3">
+        <div className="inline-flex items-center gap-1.5 rounded-sm bg-light-primary-tint/75 border border-light-primary/15 px-2.5 py-1 self-start">
+          <span
+            className="material-symbols-outlined text-[15px] text-light-primary shrink-0"
+            aria-hidden="true"
+          >
+            tune
+          </span>
+          <span className="font-label text-label-sm text-light-primary">
+            Adjust to match your agency
+          </span>
+        </div>
+
         {/* Input 1: Active Clients */}
         <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between gap-gutter-sm">
@@ -128,8 +146,11 @@ export function LtvSimulator({
             max={150}
             step={1}
             value={clients}
-            onChange={(e) => onClientsChange(parseInt(e.target.value, 10))}
-            className="w-full accent-light-primary cursor-pointer"
+            onChange={(e) => {
+              setHasInteracted(true);
+              onClientsChange(parseInt(e.target.value, 10));
+            }}
+            className="ltv-slider"
           />
         </div>
 
@@ -142,8 +163,11 @@ export function LtvSimulator({
             >
               Avg. Monthly Retainer
             </label>
-            <div className="inline-flex items-center rounded-sm border border-light-outline bg-light-surface-subtle px-2 py-0.5 focus-within:border-light-primary">
-              <span className="font-mono text-mono-md text-light-on-surface-muted">
+            <label
+              htmlFor="sim-retainer-val"
+              className="inline-flex items-center gap-1 rounded-sm border border-light-on-surface-muted/35 bg-light-surface px-2.5 py-1 shadow-[inset_0_1px_2px_rgba(17,24,39,0.06)] hover:border-light-primary/70 focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors cursor-text"
+            >
+              <span className="font-mono text-mono-md text-light-on-surface-muted select-none">
                 $
               </span>
               <input
@@ -154,6 +178,7 @@ export function LtvSimulator({
                 onFocus={() => setIsEditingRetainer(true)}
                 onBlur={() => setIsEditingRetainer(false)}
                 onChange={(e) => {
+                  setHasInteracted(true);
                   const digitsOnly = e.target.value.replace(/[^0-9]/g, '');
                   if (!digitsOnly) {
                     onRetainerChange(0);
@@ -165,7 +190,13 @@ export function LtvSimulator({
                 aria-label="Average monthly retainer in dollars"
                 className="w-16 border-0 bg-transparent p-0 text-right font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:ring-0"
               />
-            </div>
+              <span
+                className="material-symbols-outlined text-[13px] text-light-on-surface-muted/75 shrink-0 select-none"
+                aria-hidden="true"
+              >
+                edit
+              </span>
+            </label>
           </div>
           <input
             id="sim-retainer"
@@ -174,9 +205,12 @@ export function LtvSimulator({
             max={15000}
             step={100}
             value={sliderRetainer}
-            onChange={(e) => onRetainerChange(parseInt(e.target.value, 10))}
+            onChange={(e) => {
+              setHasInteracted(true);
+              onRetainerChange(parseInt(e.target.value, 10));
+            }}
             aria-label="Average monthly retainer slider"
-            className="w-full accent-light-primary cursor-pointer"
+            className="ltv-slider"
           />
         </div>
 
@@ -200,10 +234,11 @@ export function LtvSimulator({
             max={36}
             step={1}
             value={currentLifespan}
-            onChange={(e) =>
-              onCurrentLifespanChange(parseInt(e.target.value, 10))
-            }
-            className="w-full accent-light-primary cursor-pointer"
+            onChange={(e) => {
+              setHasInteracted(true);
+              onCurrentLifespanChange(parseInt(e.target.value, 10));
+            }}
+            className="ltv-slider"
           />
         </div>
 
@@ -227,8 +262,11 @@ export function LtvSimulator({
             max={24}
             step={1}
             value={extraMonths}
-            onChange={(e) => onExtraMonthsChange(parseInt(e.target.value, 10))}
-            className="w-full accent-light-primary cursor-pointer"
+            onChange={(e) => {
+              setHasInteracted(true);
+              onExtraMonthsChange(parseInt(e.target.value, 10));
+            }}
+            className="ltv-slider"
           />
         </div>
       </div>
@@ -240,7 +278,12 @@ export function LtvSimulator({
             <span className="font-label text-label-sm text-light-on-surface-muted">
               Current Client LTV
             </span>
-            <span className="font-mono text-title-md text-light-on-surface tabular-nums">
+            <span
+              key={`base-${animateKey}`}
+              className={`font-mono text-title-md text-light-on-surface tabular-nums ${
+                hasInteracted ? 'ltv-value-animate' : ''
+              }`}
+            >
               {formatUSD(baseLtv)}
             </span>
           </div>
@@ -249,7 +292,12 @@ export function LtvSimulator({
             <span className="font-label text-label-sm text-light-on-surface-muted">
               Projected Client LTV
             </span>
-            <span className="font-mono text-title-md text-light-on-surface tabular-nums">
+            <span
+              key={`new-${animateKey}`}
+              className={`font-mono text-title-md text-light-on-surface tabular-nums ${
+                hasInteracted ? 'ltv-value-animate' : ''
+              }`}
+            >
               {formatUSD(newLtv)}
             </span>
           </div>
@@ -258,7 +306,12 @@ export function LtvSimulator({
             <span className="font-label text-label-sm text-light-on-surface-muted">
               LTV Increase (%)
             </span>
-            <span className="font-mono text-title-md font-semibold text-light-primary tabular-nums">
+            <span
+              key={`pct-${animateKey}`}
+              className={`font-mono text-title-md font-semibold text-light-primary tabular-nums ${
+                hasInteracted ? 'ltv-value-animate' : ''
+              }`}
+            >
               {formatPercent(pctLift)}
             </span>
           </div>
@@ -268,7 +321,12 @@ export function LtvSimulator({
           <span className="font-label text-label-md text-light-on-surface">
             Potential Additional Revenue
           </span>
-          <span className="font-mono text-mono-lg font-extrabold text-light-primary tabular-nums">
+          <span
+            key={`lift-${animateKey}`}
+            className={`font-mono text-mono-lg font-extrabold text-light-primary tabular-nums ${
+              hasInteracted ? 'ltv-value-animate' : ''
+            }`}
+          >
             {formatUSD(totalLift)}
           </span>
         </div>

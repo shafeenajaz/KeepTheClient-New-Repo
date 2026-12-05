@@ -24,10 +24,6 @@ Outputs: Current Client LTV, Projected Client LTV, LTV Increase (%), and Potenti
 - **$2M+**: Client portfolios managed.
 - **5+ years**: Customer success experience
 
-### Anonymized Client Lifespan Results
-- **AI Implementation Agency**: Before 2.5 months → After 7.1 months (**184% increase in average client lifespan**)
-- **SEO Marketing Agency**: Before 5 months → After 9 months (**80% increase in average client lifespan**)
-
 ## Signing More Clients, but Your Agency Isn't Growing?
 
 - You're signing new clients every month, but your MRR barely moves.
