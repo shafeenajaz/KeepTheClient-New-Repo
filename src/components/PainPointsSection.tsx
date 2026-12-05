@@ -20,6 +20,14 @@ const PAIN_POINTS: PainPoint[] = [
     icon: 'support_agent',
     text: "You're still personally involved in saving at-risk accounts.",
   },
+  {
+    icon: 'hourglass_bottom',
+    text: "Your clients are getting results, but they still aren't sticking around as long as they should.",
+  },
+  {
+    icon: 'person_add',
+    text: 'Most of your revenue growth comes from signing new clients rather than growing existing accounts.',
+  },
 ];
 
 export function PainPointsSection() {
@@ -53,9 +61,9 @@ export function PainPointsSection() {
         </ul>
 
         <p className="max-w-2xl text-center pt-gutter-md border-t border-light-outline font-headline font-bold text-title-lg text-light-on-surface text-balance">
-          You don&apos;t necessarily have a client acquisition problem. You
-          might have a{' '}
-          <span className="text-light-primary">client retention problem</span>.
+          If you&apos;re signing clients but your revenue isn&apos;t growing, it
+          might be time to focus on what happens{' '}
+          <span className="text-light-primary">After The Sale</span>.
         </p>
       </div>
     </section>

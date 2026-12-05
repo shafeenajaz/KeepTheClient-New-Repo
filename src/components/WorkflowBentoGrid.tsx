@@ -33,14 +33,17 @@ export function WorkflowBentoGrid({
         </h2>
 
         <p className="font-headline text-title-lg text-light-on-surface text-balance">
-          Your agency&apos;s complete client retention systems, built and
-          installed for you.
+          A complete customer success operation, built inside your agency.
         </p>
 
         <p className="font-body text-body-lg text-light-on-surface-muted text-pretty max-w-2xl">
-          We work directly with your team to build and install the client
-          retention systems that keep clients longer, generate more upsells and
-          referrals, and make your agency easier to scale.
+          We work directly with you and your team to improve how your clients
+          are onboarded, managed, retained, and grown.
+        </p>
+
+        <p className="font-body text-body-lg text-light-on-surface-muted text-pretty max-w-2xl">
+          We build the processes, create the resources, train your team, and help
+          them put everything into practice.
         </p>
       </div>
 
@@ -73,9 +76,9 @@ export function WorkflowBentoGrid({
               </h4>
 
               <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
-                Give every client a clear path from onboarding through
-                renewal—keeping expectations aligned and proving your value at
-                every step.
+                Build a step-by-step process for managing every client from the
+                day they sign to the day they renew. Your team knows what to do
+                at each stage, and your clients know what to expect.
               </p>
             </div>
 
@@ -127,9 +130,10 @@ export function WorkflowBentoGrid({
               </h4>
 
               <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
-                Catch client doubts early, keep confidence high when results
-                take time, and stop preventable cancellations before they
-                happen.
+                Clients often start having doubts long before they tell you
+                they&apos;re unhappy. We give your team a process for
+                identifying and addressing those doubts before they turn into
+                cancellations.
               </p>
             </div>
 
@@ -180,8 +184,9 @@ export function WorkflowBentoGrid({
               </h4>
 
               <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
-                Spot at-risk clients weeks before they ask to cancel, so your
-                team has time to step in and save the account.
+                Know which clients are happy, which need attention, and which
+                are at risk of leaving. Give your team enough time to intervene
+                before a cancellation request comes in.
               </p>
             </div>
 
@@ -255,8 +260,9 @@ export function WorkflowBentoGrid({
               </h4>
 
               <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
-                Turn client wins into a repeatable process for pitching and
-                closing upsells with the clients you already have.
+                Give your team a process for identifying upsell opportunities,
+                knowing when to pitch them, and closing more business with the
+                clients you already have.
               </p>
             </div>
 
@@ -300,8 +306,9 @@ export function WorkflowBentoGrid({
               </h4>
 
               <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
-                Turn satisfied clients into a consistent source of referrals,
-                reviews, and testimonials.
+                Build a process for knowing when to ask clients for referrals,
+                reviews, and testimonials instead of waiting for them to come in
+                organically.
               </p>
             </div>
 
@@ -343,12 +350,13 @@ export function WorkflowBentoGrid({
               </div>
 
               <h4 className="font-headline text-title-lg text-light-on-surface">
-                Customer Success Team Enablement
+                Customer Success Team Training
               </h4>
 
               <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
-                Give your team the training, scripts, and processes to retain
-                and grow clients without relying on you.
+                Train your team on how to manage difficult client conversations,
+                handle cancellation requests, identify opportunities, and run
+                the systems we build together.
               </p>
             </div>
 

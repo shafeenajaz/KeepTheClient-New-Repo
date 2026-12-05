@@ -2,12 +2,12 @@
 
 > Keep Clients Longer. Make More From Every Client. Scale With Less Churn.
 
-We help agency owners keep clients longer, reduce churn, and make more from every retainer—by installing client retention systems that generate more upsells and referrals without relying on you.
+We build and install customer success systems inside your agency so your team can retain clients, generate upsells, and bring in referrals without you having to manage every client relationship.
 
 - Canonical URL: https://keeptheclient.co/
 - Sitemap: https://keeptheclient.co/sitemap.xml
 
-## Interactive Client LTV Calculator
+## How Much More Could Your Existing Clients Be Worth?
 
 Model how extending client retention increases agency revenue using four inputs:
 - Active Clients (5–150, default 30)
@@ -19,10 +19,14 @@ Outputs: Current Client LTV, Projected Client LTV, LTV Increase (%), and Potenti
 
 ## Built on Years of Hands-On Agency Experience
 
-- **$320K+**: Average additional revenue generated per agency in 1 year.
-- **114.7%**: Average increase in client LTV per agency.
+- **$320K+**: Average additional annual revenue per agency
+- **114.7%**: Average increase in client LTV
 - **$2M+**: Client portfolios managed.
-- **5+ years**: Hands-on customer success experience.
+- **5+ years**: Customer success experience
+
+### Anonymized Client Lifespan Results
+- **AI Implementation Agency**: Before 2.5 months → After 7.1 months (**184% increase in average client lifespan**)
+- **SEO Marketing Agency**: Before 5 months → After 9 months (**80% increase in average client lifespan**)
 
 ## Signing More Clients, but Your Agency Isn't Growing?
 
@@ -30,42 +34,56 @@ Outputs: Current Client LTV, Projected Client LTV, LTV Increase (%), and Potenti
 - Clients leave before you've had enough time to generate meaningful results.
 - You only find out clients are unhappy when they ask to cancel.
 - You're still personally involved in saving at-risk accounts.
+- Your clients are getting results, but they still aren't sticking around as long as they should.
+- Most of your revenue growth comes from signing new clients rather than growing existing accounts.
 
-You don't necessarily have a client acquisition problem. You might have a client retention problem.
+If you're signing clients but your revenue isn't growing, it might be time to focus on what happens After The Sale.
 
 ## The After The Sale Install™
 
-Your agency's complete client retention systems, built and installed for you.
+A complete customer success operation, built inside your agency.
+
+We work directly with you and your team to improve how your clients are onboarded, managed, retained, and grown.
+
+We build the processes, create the resources, train your team, and help them put everything into practice.
 
 ### 01. Customer Journey
-Give every client a clear path from onboarding through renewal—keeping expectations aligned and proving your value at every step.
+Build a step-by-step process for managing every client from the day they sign to the day they renew. Your team knows what to do at each stage, and your clients know what to expect.
 
 ### 02. Doubt Busting
-Catch client doubts early, keep confidence high when results take time, and stop preventable cancellations before they happen.
+Clients often start having doubts long before they tell you they're unhappy. We give your team a process for identifying and addressing those doubts before they turn into cancellations.
 
 ### 03. Client Health Scores
-Spot at-risk clients weeks before they ask to cancel, so your team has time to step in and save the account.
+Know which clients are happy, which need attention, and which are at risk of leaving. Give your team enough time to intervene before a cancellation request comes in.
 
 ### 04. Upsells & Account Expansion
-Turn client wins into a repeatable process for pitching and closing upsells with the clients you already have.
+Give your team a process for identifying upsell opportunities, knowing when to pitch them, and closing more business with the clients you already have.
 
 ### 05. Client Advocacy
-Turn satisfied clients into a consistent source of referrals, reviews, and testimonials.
+Build a process for knowing when to ask clients for referrals, reviews, and testimonials instead of waiting for them to come in organically.
 
-### 06. Customer Success Team Enablement
-Give your team the training, scripts, and processes to retain and grow clients without relying on you.
+### 06. Customer Success Team Training
+Train your team on how to manage difficult client conversations, handle cancellation requests, identify opportunities, and run the systems we build together.
 
-## How We Work Together
+## How We Work Together — Building Customer Success Into Your Agency.
 
 1. **Diagnose**: We review your onboarding, churn patterns, client feedback, and how your team manages accounts to find the fastest ways to boost client LTV.
 2. **Build & Install**: We build and install custom retention systems, regular client check-ins, and call scripts tailored to your agency, your team, and your clients.
 3. **Train & Optimize**: We train your team to run the playbook, track retention metrics, spot upsell opportunities, and keep improving results over time.
 
-## Meet the Founder
+## Meet the Founder — Why I Started KeepTheClient
 
 **Shafeen Ajaz** — Founder & Client Retention Specialist ([LinkedIn](https://www.linkedin.com/in/shafeen-ajaz-a6b664267/))
 
-I've been in the online marketing industry since 2017, spending five years running my own agency and over five years working directly in customer success. My mission is simple: help agencies keep their clients longer, make more from every client relationship, and build businesses that are easier to scale.
+I've been in the online marketing industry since 2017. I spent five years running my own agency before spending over five years working directly in customer success.
+
+One thing I've noticed across the agencies I've worked with is how much time, money, and effort goes into getting new clients compared to keeping the ones they already have.
+
+Agencies invest thousands into advertising, sales teams, sales training, and improving their close rates. But once a client signs, there often isn't nearly as much structure around what happens next.
+
+I've worked inside agencies where improving customer success resulted in hundreds of thousands of dollars in additional revenue. These agencies didn't need to completely change how they acquired clients. They needed to get more out of the relationships they already had.
+
+I started KeepTheClient to help other agency owners do the same, without having to spend years figuring it out themselves.
 
 ## Who We Work With — Built for Retainer-Based Agencies
 
@@ -80,17 +98,23 @@ Whether you run an SEO agency, paid advertising agency, AI implementation agency
 No. Whether you have a dedicated customer success team, a few account managers, or you're still handling client calls yourself, we'll build retention systems around how you work today.
 
 **Is this consulting or done-for-you implementation?**
-We're a hands-on implementation partner. We build and install custom retention systems with you, train your team to run them, and keep improving what works—not just hand over a list of recommendations.
+We're a hands-on implementation partner. We build and install custom retention systems with you, train your team to run them, and keep improving what works, rather than just handing over a list of recommendations.
 
 **What if my clients are leaving because they're not getting results?**
 Retention systems won't replace good delivery. But clients often cancel because of unclear expectations, poor communication, or not seeing the value you're already creating before results kick in. We help fix that gap and spot delivery bottlenecks driving churn.
 
 **How long does it take to see improvements?**
-Some fixes—like better onboarding and regular client check-ins—start working right away, while higher average LTV takes longer to measure. We'll help you lock in quick wins while building long-term retention.
+Some fixes, like better onboarding and regular client check-ins, start working right away, while higher average LTV takes longer to measure. We'll help you lock in quick wins while building long-term retention.
 
 **How much does it cost to work with KeepTheClient?**
 Pricing depends on your agency's size, how your team currently manages clients, and what systems you need installed. On your free retention audit, we'll pinpoint your biggest opportunities and see if working together makes financial sense.
 
-## Free 15-Minute Retention Audit
+## Let's Talk About Your Agency's Client Retention
 
-Book a 1-on-1 retention audit with Shafeen to see how you can make more from the clients you already have (`15 minutes · 1-on-1 · No obligation`).
+Book a free 15-minute call with me to discuss how your agency currently manages clients, where you're struggling with retention, and whether there are opportunities to generate more revenue from your existing client base (`15 minutes. No obligation.`).
+
+What we'll discuss:
+- How long your clients are currently staying.
+- Why your clients are typically leaving.
+- What opportunities exist to improve retention and grow client LTV.
+- Whether KeepTheClient could help your agency.

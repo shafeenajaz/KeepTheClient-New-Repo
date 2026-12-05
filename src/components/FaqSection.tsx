@@ -17,7 +17,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'consulting-or-dfy',
     question: 'Is this consulting or done-for-you implementation?',
     answer:
-      "We're a hands-on implementation partner. We build and install custom retention systems with you, train your team to run them, and keep improving what works—not just hand over a list of recommendations.",
+      "We're a hands-on implementation partner. We build and install custom retention systems with you, train your team to run them, and keep improving what works, rather than just handing over a list of recommendations.",
   },
   {
     id: 'clients-not-getting-results',
@@ -30,7 +30,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'time-to-see-improvements',
     question: 'How long does it take to see improvements?',
     answer:
-      "Some fixes—like better onboarding and regular client check-ins—start working right away, while higher average LTV takes longer to measure. We'll help you lock in quick wins while building long-term retention.",
+      "Some fixes, like better onboarding and regular client check-ins, start working right away, while higher average LTV takes longer to measure. We'll help you lock in quick wins while building long-term retention.",
   },
   {
     id: 'pricing',

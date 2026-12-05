@@ -6,10 +6,10 @@ interface AuditCtaSectionProps {
 }
 
 const CALL_TAKEAWAYS = [
-  'Spot why clients are leaving earlier than they should.',
-  'See how much more revenue you can make from existing clients.',
-  'Find the gaps in your onboarding and regular client check-ins.',
-  'Walk away with clear next steps to boost your client LTV.',
+  'How long your clients are currently staying.',
+  'Why your clients are typically leaving.',
+  'What opportunities exist to improve retention and grow client LTV.',
+  'Whether KeepTheClient could help your agency.',
 ];
 
 export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
@@ -30,19 +30,14 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
             </span>
 
             <h2 className="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance max-w-xl">
-              Discover How Much Revenue You&apos;re Leaving on the Table.
+              Let&apos;s Talk About Your Agency&apos;s Client Retention
             </h2>
 
             <p className="font-body text-body-lg text-light-on-surface-muted text-pretty max-w-xl">
-              Book a 1-on-1 retention audit with Shafeen to see how you can make
-              more from the clients you already have.
-            </p>
-
-            <p className="font-body text-body-md text-light-on-surface-muted text-pretty max-w-xl">
-              With 5+ years of hands-on customer success experience across
-              industries, Shafeen will help you spot where clients are churning,
-              fix the gaps, and build a clear plan to grow client LTV without
-              constantly chasing new clients.
+              Book a free 15-minute call with me to discuss how your agency
+              currently manages clients, where you&apos;re struggling with
+              retention, and whether there are opportunities to generate more
+              revenue from your existing client base.
             </p>
           </div>
 
@@ -67,7 +62,7 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
             </button>
 
             <span className="font-body text-body-sm text-light-on-surface-muted">
-              15 minutes · 1-on-1 · No obligation.
+              15 minutes. No obligation.
             </span>
           </div>
         </div>
@@ -104,7 +99,7 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
 
           <div className="pt-gutter-lg border-t border-light-primary/15 flex flex-col gap-gutter-md">
             <span className="font-label text-label-md text-light-on-surface">
-              What we&apos;ll cover in 15 minutes
+              What we&apos;ll discuss:
             </span>
 
             <ul className="flex flex-col gap-gutter-sm">

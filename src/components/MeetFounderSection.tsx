@@ -48,33 +48,37 @@ export function MeetFounderSection() {
               MEET THE FOUNDER
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-              Built by an Agency Operator, Not Just a Consultant.
+              Why I Started KeepTheClient
             </h2>
           </div>
 
           <div className="flex flex-col gap-3 font-body text-body-md text-light-on-surface-muted text-pretty max-w-2xl">
+            <p>
+              I&apos;ve been in the online marketing industry since 2017. I
+              spent five years running my own agency before spending over five
+              years working directly in customer success.
+            </p>
+            <p>
+              One thing I&apos;ve noticed across the agencies I&apos;ve worked
+              with is how much time, money, and effort goes into getting new
+              clients compared to keeping the ones they already have.
+            </p>
+            <p>
+              Agencies invest thousands into advertising, sales teams, sales
+              training, and improving their close rates. But once a client
+              signs, there often isn&apos;t nearly as much structure around what
+              happens next.
+            </p>
+            <p>
+              I&apos;ve worked inside agencies where improving customer success
+              resulted in hundreds of thousands of dollars in additional
+              revenue. These agencies didn&apos;t need to completely change how
+              they acquired clients. They needed to get more out of the
+              relationships they already had.
+            </p>
             <p className="text-light-on-surface font-medium">
-              I&apos;m Shafeen, the founder of KeepTheClient.
-            </p>
-            <p>
-              I&apos;ve been in the online marketing industry since 2017,
-              spending five years running my own agency and over five years
-              working directly in customer success.
-            </p>
-            <p>
-              I&apos;ve experienced firsthand how difficult it is to scale an
-              agency when you&apos;re constantly replacing lost clients, and how
-              much easier growth becomes when you fix client retention.
-            </p>
-            <p>
-              I started KeepTheClient because too many agencies invest heavily
-              in everything that happens before the sale, while neglecting
-              everything that happens after it.
-            </p>
-            <p>
-              My mission is simple: help agencies keep their clients longer,
-              make more from every client relationship, and build businesses
-              that are easier to scale.
+              I started KeepTheClient to help other agency owners do the same,
+              without having to spend years figuring it out themselves.
             </p>
           </div>
 

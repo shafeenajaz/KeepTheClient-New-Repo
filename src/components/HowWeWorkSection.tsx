@@ -43,7 +43,7 @@ export function HowWeWorkSection() {
           </span>
 
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-            We Don&apos;t Just Tell You What to Fix. We Help You Fix It.
+            Building Customer Success Into Your Agency.
           </h2>
 
           <p className="font-body text-body-lg text-light-on-surface-muted text-pretty max-w-2xl">

@@ -66,9 +66,9 @@ export function HeroSection({
             data-component-variant="body"
             className="font-body text-body-lg text-light-on-surface-muted max-w-prose text-pretty"
           >
-            We help agency owners keep clients longer, reduce churn, and make
-            more from every retainer—by installing client retention systems that
-            generate more upsells and referrals without relying on you.
+            We build and install customer success systems inside your agency so
+            your team can retain clients, generate upsells, and bring in
+            referrals without you having to manage every client relationship.
           </p>
 
           <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">

@@ -96,7 +96,7 @@ export function LtvSimulator({
     >
       <header className="flex flex-col gap-gutter-xs">
         <h2 className="font-headline text-title-lg text-light-on-surface text-balance">
-          How Much Revenue Is Your Agency Leaving on the Table?
+          How Much More Could Your Existing Clients Be Worth?
         </h2>
         <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
           See what just{' '}
