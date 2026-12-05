@@ -15,42 +15,6 @@ export function Header({ onBookAuditClick }: HeaderProps) {
           <BrandLogo className="h-10 sm:h-11 md:h-12 w-auto object-contain" />
         </a>
 
-        <nav
-          aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-7"
-        >
-          <a
-            href="#results"
-            className="font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface transition-colors whitespace-nowrap"
-          >
-            Results
-          </a>
-          <a
-            href="#playbooks"
-            className="font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface transition-colors whitespace-nowrap"
-          >
-            The Install
-          </a>
-          <a
-            href="#process"
-            className="font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface transition-colors whitespace-nowrap"
-          >
-            How It Works
-          </a>
-          <a
-            href="#founder"
-            className="font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface transition-colors whitespace-nowrap"
-          >
-            Founder
-          </a>
-          <a
-            href="#faq"
-            className="font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface transition-colors whitespace-nowrap"
-          >
-            FAQ
-          </a>
-        </nav>
-
         <div className="flex items-center shrink-0">
           <a
             href="#audit"
