@@ -3,7 +3,10 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import type {IncomingMessage, ServerResponse} from 'http';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {fileURLToPath, pathToFileURL} from 'url';
+import {build as viteBuild, defineConfig} from 'vite';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const LINK_DISCOVERY_HEADER =
   '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </openapi.json>; rel="service-desc"; type="application/openapi+json", </llms.txt>; rel="service-doc"; type="text/markdown", </sitemap.xml>; rel="describedby"; type="application/xml"';
@@ -109,6 +112,65 @@ export default defineConfig(() => {
           );
           const distMarkdown = path.resolve(__dirname, 'dist/llms.txt');
           server.middlewares.use(createDiscoveryMiddleware(distWellKnown, distMarkdown));
+        },
+      },
+      {
+        name: 'prerender-static-html',
+        async transformIndexHtml(html, ctx) {
+          if (!ctx?.server) {
+            return html;
+          }
+          const {render} = await ctx.server.ssrLoadModule('/src/entry-server.tsx');
+          const appHtml = render();
+          return html.replace(
+            '<div id="root"></div>',
+            () => `<div id="root">${appHtml}</div>`,
+          );
+        },
+        async closeBundle(error?: Error): Promise<void> {
+          if (error) {
+            return;
+          }
+          const distIndexPath = path.resolve(__dirname, 'dist/index.html');
+          if (!fs.existsSync(distIndexPath)) {
+            return;
+          }
+          const ssrOutDir = path.resolve(__dirname, '.prerender');
+          try {
+            await viteBuild({
+              configFile: false,
+              logLevel: 'silent',
+              plugins: [react()],
+              resolve: {
+                alias: {
+                  '@': path.resolve(__dirname, '.'),
+                },
+              },
+              build: {
+                ssr: path.resolve(__dirname, 'src/entry-server.tsx'),
+                outDir: ssrOutDir,
+                emptyOutDir: true,
+                rollupOptions: {
+                  output: {
+                    entryFileNames: 'entry-server.mjs',
+                  },
+                },
+              },
+            });
+            const entryUrl = pathToFileURL(
+              path.join(ssrOutDir, 'entry-server.mjs'),
+            ).href;
+            const {render} = (await import(entryUrl)) as {render: () => string};
+            const appHtml = render();
+            const html = fs.readFileSync(distIndexPath, 'utf-8');
+            const prerendered = html.replace(
+              '<div id="root"></div>',
+              () => `<div id="root">${appHtml}</div>`,
+            );
+            fs.writeFileSync(distIndexPath, prerendered, 'utf-8');
+          } finally {
+            fs.rmSync(ssrOutDir, {recursive: true, force: true});
+          }
         },
       },
     ],
