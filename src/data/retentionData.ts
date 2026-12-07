@@ -1,8 +1,8 @@
 export const BRAND_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCt4gd8f76W-Ef9YPftKlPfeWJ7j6xhakQIgjpNUA70PVBk1HslLcadpGhQ2gMdi7Kb-3wjNVomEx55Ulk_hd1HZLZV_M9zf2EmlY67FMijG-pf_S0ZVvBtE5hr_pA90UosLS2Rq_p24FRiN8xJ6U8To5E_hpp9sKUBtGBUYH37sUV4kqKnG8vENHUOO-H1aS4DBe20owsfkx5arLDCaLJvT5gvrqZRfHu3MJ2-IwdD4ownWnHeu_0fUvQW';
+  '/assets/aistudio/KeepTheClient.co_retention_logo_97b7803c.png';
 
 export const SHAFEEN_AVATAR_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCrfjra3rfSAm9EdYHeRIPtsEfoMC7g_0j_5cXsOIGHan_b5krc5PYI-69c6XCaEp0VTZCWVDK39N4sOALoJDScOV2weD2akFtNTcZVFPQQnkshxavrtoNB7KK-aR4ML2riga8j_-i8rJcpeWV9HRhNnEzF0cS6QSNQV_Iv-dOEL2Ky0tv8IHjB94s9qeAaAFG8OY89VujCrTPTzJaHVdNWrWXbnmvIep_mg3zzLlECmPXwD6I4K2YH6XgP';
+  '/assets/aistudio/374691101_7284702201558591_8908181053061695508_n__1__8f0d1724.jpg';
 
 export interface SampleAccount {
   id: string;

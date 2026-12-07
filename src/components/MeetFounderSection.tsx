@@ -9,26 +9,32 @@ export function MeetFounderSection() {
   return (
     <section
       id="founder"
-      className="bg-light-surface-subtle border-b border-light-outline py-12 md:py-14 scroll-mt-24"
+      className="bg-light-surface-subtle border-b border-light-outline py-12 md:py-16 scroll-mt-24"
     >
-      <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        {/* Left Column: Founder Photograph & Attribution */}
-        <div className="lg:col-span-4 flex flex-col items-center lg:items-start gap-gutter-md">
+      <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
+        {/* Left Column: Founder Portrait Card */}
+        <div className="lg:col-span-5 flex flex-col items-center lg:items-start gap-gutter-md">
           {photoFailed ? (
             <div
               aria-label="Shafeen Ajaz, Founder & Client Retention Specialist"
-              className="w-full max-w-[260px] aspect-square rounded-lg bg-light-primary-tint text-light-on-primary-tint border border-light-outline flex items-center justify-center font-display text-[48px] font-extrabold"
+              className="w-full max-w-[380px] aspect-[4/5] rounded-2xl bg-light-primary-tint text-light-on-primary-tint border border-light-outline shadow-[0_24px_56px_-14px_rgba(17,24,39,0.26)] flex items-center justify-center font-display text-[48px] font-extrabold"
             >
               SA
             </div>
           ) : (
-            <img
-              src={SHAFEEN_AVATAR_URL}
-              alt="Shafeen Ajaz, Founder & Client Retention Specialist"
-              referrerPolicy="no-referrer"
-              onError={() => setPhotoFailed(true)}
-              className="w-full max-w-[260px] aspect-square rounded-lg object-cover object-[50%_40%] border border-light-outline"
-            />
+            <div className="relative w-full max-w-[380px] aspect-[4/5] rounded-2xl overflow-hidden shadow-[0_24px_56px_-14px_rgba(17,24,39,0.26)] bg-light-surface-muted">
+              <img
+                src={SHAFEEN_AVATAR_URL}
+                alt="Shafeen Ajaz, Founder & Client Retention Specialist"
+                referrerPolicy="no-referrer"
+                onError={() => setPhotoFailed(true)}
+                className="w-full h-full object-cover object-[42%_42%] scale-[1.22] contrast-[1.07] saturate-[1.08] brightness-[0.98]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_45%_42%,transparent_45%,rgba(17,24,39,0.28)_100%)]"
+              />
+            </div>
           )}
 
           <div className="flex flex-col gap-0.5 text-center lg:text-left">
@@ -42,10 +48,14 @@ export function MeetFounderSection() {
         </div>
 
         {/* Right Column: Founder Story & LinkedIn CTA */}
-        <div className="lg:col-span-8 flex flex-col gap-gutter-md">
+        <div className="lg:col-span-7 flex flex-col gap-gutter-md">
           <div className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-md tracking-[0.06em] uppercase text-light-primary">
-              MEET THE FOUNDER
+            <span className="inline-flex items-center gap-2 font-label text-label-md tracking-[0.06em] uppercase text-light-primary">
+              <span
+                className="inline-block w-5 h-[1.5px] bg-light-primary"
+                aria-hidden="true"
+              />
+              <span>MEET THE FOUNDER</span>
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
               Why I Started KeepTheClient

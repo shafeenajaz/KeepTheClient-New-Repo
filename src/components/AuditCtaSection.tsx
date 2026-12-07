@@ -78,13 +78,15 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
                 S
               </div>
             ) : (
-              <img
-                src={SHAFEEN_AVATAR_URL}
-                alt="Shafeen, Founder & Client Retention Specialist"
-                referrerPolicy="no-referrer"
-                onError={() => setAvatarFailed(true)}
-                className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover object-[50%_45%] border border-light-outline shrink-0"
-              />
+              <div className="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border border-light-outline shrink-0">
+                <img
+                  src={SHAFEEN_AVATAR_URL}
+                  alt="Shafeen, Founder & Client Retention Specialist"
+                  referrerPolicy="no-referrer"
+                  onError={() => setAvatarFailed(true)}
+                  className="w-full h-full object-cover object-[50%_58%] [transform:scale(1.65)_translateX(13.5%)] contrast-[1.07] saturate-[1.08] brightness-[0.98]"
+                />
+              </div>
             )}
 
             <div className="flex flex-col gap-gutter-xs min-w-0">
