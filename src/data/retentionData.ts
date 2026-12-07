@@ -4,6 +4,8 @@ export const BRAND_LOGO_URL =
 export const SHAFEEN_AVATAR_URL =
   '/assets/aistudio/374691101_7284702201558591_8908181053061695508_n__1__8f0d1724.jpg';
 
+export const BOOKING_URL = 'https://cal.com/keeptheclient/freeretentionaudit';
+
 export interface SampleAccount {
   id: string;
   name: string;

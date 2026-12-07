@@ -12,7 +12,6 @@ interface LtvCalculatorModalProps {
   onCurrentLifespanChange: (value: number) => void;
   onExtraMonthsChange: (value: number) => void;
   onClose: () => void;
-  onBookAuditClick: () => void;
 }
 
 export function LtvCalculatorModal({
@@ -26,7 +25,6 @@ export function LtvCalculatorModal({
   onCurrentLifespanChange,
   onExtraMonthsChange,
   onClose,
-  onBookAuditClick,
 }: LtvCalculatorModalProps) {
   useEffect(() => {
     if (!isOpen) return;
@@ -62,10 +60,7 @@ export function LtvCalculatorModal({
           onRetainerChange={onRetainerChange}
           onCurrentLifespanChange={onCurrentLifespanChange}
           onExtraMonthsChange={onExtraMonthsChange}
-          onBookAuditClick={() => {
-            onClose();
-            onBookAuditClick();
-          }}
+          onBookAuditClick={onClose}
           onClose={onClose}
         />
       </div>

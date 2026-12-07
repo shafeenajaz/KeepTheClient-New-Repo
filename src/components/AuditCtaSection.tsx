@@ -1,9 +1,5 @@
 import { useState } from 'react';
-import { SHAFEEN_AVATAR_URL } from '../data/retentionData';
-
-interface AuditCtaSectionProps {
-  onOpenBooking: () => void;
-}
+import { BOOKING_URL, SHAFEEN_AVATAR_URL } from '../data/retentionData';
 
 const CALL_TAKEAWAYS = [
   'How long your clients are currently staying.',
@@ -12,7 +8,7 @@ const CALL_TAKEAWAYS = [
   'Whether KeepTheClient could help your agency.',
 ];
 
-export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
+export function AuditCtaSection() {
   const [avatarFailed, setAvatarFailed] = useState(false);
 
   return (
@@ -42,13 +38,14 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-gutter-md">
-            <button
-              type="button"
-              onClick={onOpenBooking}
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               data-component-id="button-audit-cta"
               data-component-type="button"
               data-component-variant="primary"
-              className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg hover:bg-light-primary-hover transition-colors whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg hover:bg-light-primary-hover transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
               <span className="font-label text-label-lg">
                 Book Your Free Retention Audit
@@ -59,7 +56,7 @@ export function AuditCtaSection({ onOpenBooking }: AuditCtaSectionProps) {
               >
                 arrow_forward
               </span>
-            </button>
+            </a>
 
             <span className="font-body text-body-sm text-light-on-surface-muted">
               15 minutes. No obligation.

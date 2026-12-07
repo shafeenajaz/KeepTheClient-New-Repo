@@ -1,4 +1,5 @@
 import {
+  BOOKING_URL,
   DE_ESCALATION_STEPS,
   SAMPLE_ACCOUNTS,
   type DeEscalationStep,
@@ -8,13 +9,11 @@ import {
 interface WorkflowBentoGridProps {
   onSelectAccount: (account: SampleAccount) => void;
   onSelectStep: (step: DeEscalationStep) => void;
-  onBookAuditClick: () => void;
 }
 
 export function WorkflowBentoGrid({
   onSelectAccount,
   onSelectStep,
-  onBookAuditClick,
 }: WorkflowBentoGridProps) {
   return (
     <section
@@ -392,11 +391,9 @@ export function WorkflowBentoGrid({
 
         <div className="flex flex-col items-center gap-gutter-sm pt-gutter-xs">
           <a
-            href="#audit"
-            onClick={(e) => {
-              e.preventDefault();
-              onBookAuditClick();
-            }}
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg hover:bg-light-primary-hover transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
             <span>Book Your Free Retention Audit</span>

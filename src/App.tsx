@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import { AuditCtaSection } from './components/AuditCtaSection';
-import { BookingModal } from './components/BookingModal';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { FounderProofSection } from './components/FounderProofSection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { HowWeWorkSection } from './components/HowWeWorkSection';
-import { calculateLtvMetrics } from './components/LtvSimulator';
 import { LtvCalculatorModal } from './components/LtvCalculatorModal';
 import { MeetFounderSection } from './components/MeetFounderSection';
 import { PainPointsSection } from './components/PainPointsSection';
@@ -21,10 +19,8 @@ export default function App() {
   const [retainer, setRetainer] = useState(3000);
   const [currentLifespan, setCurrentLifespan] = useState(7);
   const [extraMonths, setExtraMonths] = useState(4);
-  const [hasSimulated, setHasSimulated] = useState(false);
 
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
-  const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedAccount, setSelectedAccount] = useState<SampleAccount | null>(
     null
   );
@@ -32,29 +28,12 @@ export default function App() {
     null
   );
 
-  const simulatorValues = calculateLtvMetrics(
-    clients,
-    retainer,
-    currentLifespan,
-    extraMonths
-  );
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface overflow-x-clip">
-      <Header onBookAuditClick={() => scrollToSection('audit')} />
+      <Header />
 
       <main id="top" className="flex-1">
-        <HeroSection
-          onScheduleAuditClick={() => scrollToSection('audit')}
-          onOpenCalculatorClick={() => setIsCalculatorOpen(true)}
-        />
+        <HeroSection onOpenCalculatorClick={() => setIsCalculatorOpen(true)} />
 
         <FounderProofSection />
 
@@ -63,7 +42,6 @@ export default function App() {
         <WorkflowBentoGrid
           onSelectAccount={(account) => setSelectedAccount(account)}
           onSelectStep={(step) => setSelectedStep(step)}
-          onBookAuditClick={() => scrollToSection('audit')}
         />
 
         <HowWeWorkSection />
@@ -74,7 +52,7 @@ export default function App() {
 
         <FaqSection />
 
-        <AuditCtaSection onOpenBooking={() => setIsBookingOpen(true)} />
+        <AuditCtaSection />
       </main>
 
       <Footer />
@@ -85,24 +63,11 @@ export default function App() {
         retainer={retainer}
         currentLifespan={currentLifespan}
         extraMonths={extraMonths}
-        onClientsChange={(value) => {
-          setClients(value);
-          setHasSimulated(true);
-        }}
-        onRetainerChange={(value) => {
-          setRetainer(value);
-          setHasSimulated(true);
-        }}
-        onCurrentLifespanChange={(value) => {
-          setCurrentLifespan(value);
-          setHasSimulated(true);
-        }}
-        onExtraMonthsChange={(value) => {
-          setExtraMonths(value);
-          setHasSimulated(true);
-        }}
+        onClientsChange={setClients}
+        onRetainerChange={setRetainer}
+        onCurrentLifespanChange={setCurrentLifespan}
+        onExtraMonthsChange={setExtraMonths}
         onClose={() => setIsCalculatorOpen(false)}
-        onBookAuditClick={() => setIsBookingOpen(true)}
       />
 
       <PlaybookDetailModal
@@ -112,14 +77,6 @@ export default function App() {
           setSelectedAccount(null);
           setSelectedStep(null);
         }}
-        onBookAudit={() => setIsBookingOpen(true)}
-      />
-
-      <BookingModal
-        isOpen={isBookingOpen}
-        hasSimulated={hasSimulated}
-        simulatorValues={simulatorValues}
-        onClose={() => setIsBookingOpen(false)}
       />
     </div>
   );

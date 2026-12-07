@@ -1,10 +1,7 @@
+import { BOOKING_URL } from '../data/retentionData';
 import { BrandLogo } from './BrandLogo';
 
-interface HeaderProps {
-  onBookAuditClick: () => void;
-}
-
-export function Header({ onBookAuditClick }: HeaderProps) {
+export function Header() {
   return (
     <header className="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-sm border-b border-light-outline">
       <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl h-20 md:h-24 flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
@@ -17,11 +14,9 @@ export function Header({ onBookAuditClick }: HeaderProps) {
 
         <div className="flex items-center shrink-0">
           <a
-            href="#audit"
-            onClick={(e) => {
-              e.preventDefault();
-              onBookAuditClick();
-            }}
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             data-component-id="button-nav"
             data-component-type="button"
             data-component-variant="primary"

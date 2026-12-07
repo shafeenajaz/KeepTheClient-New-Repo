@@ -1,18 +1,20 @@
 import { useEffect } from 'react';
-import type { DeEscalationStep, SampleAccount } from '../data/retentionData';
+import {
+  BOOKING_URL,
+  type DeEscalationStep,
+  type SampleAccount,
+} from '../data/retentionData';
 
 interface PlaybookDetailModalProps {
   account: SampleAccount | null;
   step: DeEscalationStep | null;
   onClose: () => void;
-  onBookAudit: () => void;
 }
 
 export function PlaybookDetailModal({
   account,
   step,
   onClose,
-  onBookAudit,
 }: PlaybookDetailModalProps) {
   const isOpen = account !== null || step !== null;
 
@@ -157,16 +159,15 @@ export function PlaybookDetailModal({
           >
             Close
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onBookAudit();
-            }}
-            className="rounded-full bg-light-primary px-gutter-lg py-2.5 font-label text-label-md text-light-on-primary hover:bg-light-primary-hover transition-colors cursor-pointer whitespace-nowrap"
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className="rounded-full bg-light-primary px-gutter-lg py-2.5 font-label text-label-md text-light-on-primary hover:bg-light-primary-hover transition-colors cursor-pointer whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
             Book Your Free Retention Audit
-          </button>
+          </a>
         </footer>
       </div>
     </div>

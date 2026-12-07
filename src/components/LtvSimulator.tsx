@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BOOKING_URL } from '../data/retentionData';
 
 export interface SimulatorValues {
   clients: number;
@@ -20,7 +21,7 @@ interface LtvSimulatorProps {
   onRetainerChange: (value: number) => void;
   onCurrentLifespanChange: (value: number) => void;
   onExtraMonthsChange: (value: number) => void;
-  onBookAuditClick: () => void;
+  onBookAuditClick?: () => void;
   onClose?: () => void;
 }
 
@@ -355,11 +356,10 @@ export function LtvSimulator({
         </p>
 
         <a
-          href="#audit"
-          onClick={(e) => {
-            e.preventDefault();
-            onBookAuditClick();
-          }}
+          href={BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onBookAuditClick}
           className="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-md hover:bg-light-primary-hover transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
         >
           <span>Book Your Free Retention Audit</span>

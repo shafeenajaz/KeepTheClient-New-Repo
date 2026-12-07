@@ -1,12 +1,10 @@
+import { BOOKING_URL } from '../data/retentionData';
+
 interface HeroSectionProps {
-  onScheduleAuditClick: () => void;
   onOpenCalculatorClick: () => void;
 }
 
-export function HeroSection({
-  onScheduleAuditClick,
-  onOpenCalculatorClick,
-}: HeroSectionProps) {
+export function HeroSection({ onOpenCalculatorClick }: HeroSectionProps) {
   return (
     <section className="bg-light-surface">
       <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-12 md:py-20">
@@ -53,11 +51,9 @@ export function HeroSection({
 
           <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
             <a
-              href="#audit"
-              onClick={(e) => {
-                e.preventDefault();
-                onScheduleAuditClick();
-              }}
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               data-component-id="button-primary"
               data-component-type="button"
               data-component-variant="primary"
