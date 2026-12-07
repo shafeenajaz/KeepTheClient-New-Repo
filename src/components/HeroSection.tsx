@@ -1,36 +1,16 @@
-import { LtvSimulator } from './LtvSimulator';
-
 interface HeroSectionProps {
-  clients: number;
-  retainer: number;
-  currentLifespan: number;
-  extraMonths: number;
-  onClientsChange: (value: number) => void;
-  onRetainerChange: (value: number) => void;
-  onCurrentLifespanChange: (value: number) => void;
-  onExtraMonthsChange: (value: number) => void;
   onScheduleAuditClick: () => void;
-  onReadMethodClick: () => void;
+  onOpenCalculatorClick: () => void;
 }
 
 export function HeroSection({
-  clients,
-  retainer,
-  currentLifespan,
-  extraMonths,
-  onClientsChange,
-  onRetainerChange,
-  onCurrentLifespanChange,
-  onExtraMonthsChange,
   onScheduleAuditClick,
-  onReadMethodClick,
+  onOpenCalculatorClick,
 }: HeroSectionProps) {
   return (
     <section className="bg-light-surface">
-      <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-10 md:py-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        {/* Hero Left Copy */}
-        <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
+      <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-12 md:py-20">
+        <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-gutter-lg">
           <div>
             <span
               data-component-id="badge-status"
@@ -53,7 +33,7 @@ export function HeroSection({
             data-component-id="typography-display"
             data-component-type="typography"
             data-component-variant="display"
-            className="font-display text-[28px] leading-[34px] sm:text-[36px] sm:leading-[42px] md:text-[40px] md:leading-[46px] lg:text-[36px] lg:leading-[44px] xl:text-[44px] xl:leading-[50px] font-extrabold tracking-[-0.8px] xl:tracking-[-1.1px] text-light-on-surface"
+            className="font-display text-[30px] leading-[36px] sm:text-[40px] sm:leading-[46px] md:text-[48px] md:leading-[54px] lg:text-[54px] lg:leading-[60px] font-extrabold tracking-[-0.9px] md:tracking-[-1.3px] text-light-on-surface"
           >
             Keep Clients Longer.
             <br className="hidden sm:inline" /> Make More From Every Client.
@@ -64,14 +44,14 @@ export function HeroSection({
             data-component-id="typography-body"
             data-component-type="typography"
             data-component-variant="body"
-            className="font-body text-body-lg text-light-on-surface-muted max-w-prose text-pretty"
+            className="font-body text-body-lg text-light-on-surface-muted max-w-2xl text-pretty"
           >
             We build and install customer success systems inside your agency so
             your team can retain clients, generate upsells, and bring in
             referrals without you having to manage every client relationship.
           </p>
 
-          <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
             <a
               href="#audit"
               onClick={(e) => {
@@ -94,38 +74,19 @@ export function HeroSection({
               </span>
             </a>
 
-            <a
-              href="#playbooks"
-              onClick={(e) => {
-                e.preventDefault();
-                onReadMethodClick();
-              }}
+            <button
+              type="button"
+              onClick={onOpenCalculatorClick}
               data-component-id="button-secondary"
               data-component-type="button"
               data-component-variant="secondary"
-              className="inline-flex items-center justify-center rounded-full bg-light-surface text-light-on-surface border border-light-outline px-gutter-lg py-3.5 font-label text-label-lg hover:bg-light-surface-subtle transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              className="inline-flex items-center justify-center rounded-full bg-light-surface text-light-on-surface border border-light-outline px-gutter-lg py-3.5 font-label text-label-lg hover:bg-light-surface-subtle transition-colors whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
               <span className="font-label text-label-lg">
-                See what&apos;s included
+                Try the LTV calculator
               </span>
-            </a>
+            </button>
           </div>
-        </div>
-
-        {/* Hero Right: Interactive LTV Impact Simulator */}
-        <div id="simulator" className="lg:col-span-5 scroll-mt-24">
-          <LtvSimulator
-            clients={clients}
-            retainer={retainer}
-            currentLifespan={currentLifespan}
-            extraMonths={extraMonths}
-            onClientsChange={onClientsChange}
-            onRetainerChange={onRetainerChange}
-            onCurrentLifespanChange={onCurrentLifespanChange}
-            onExtraMonthsChange={onExtraMonthsChange}
-            onBookAuditClick={onScheduleAuditClick}
-          />
-        </div>
         </div>
       </div>
     </section>

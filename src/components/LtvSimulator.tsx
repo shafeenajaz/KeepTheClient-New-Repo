@@ -21,6 +21,7 @@ interface LtvSimulatorProps {
   onCurrentLifespanChange: (value: number) => void;
   onExtraMonthsChange: (value: number) => void;
   onBookAuditClick: () => void;
+  onClose?: () => void;
 }
 
 export function formatUSD(n: number): string {
@@ -70,6 +71,7 @@ export function LtvSimulator({
   onCurrentLifespanChange,
   onExtraMonthsChange,
   onBookAuditClick,
+  onClose,
 }: LtvSimulatorProps) {
   const [isEditingRetainer, setIsEditingRetainer] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
@@ -99,18 +101,32 @@ export function LtvSimulator({
       data-component-variant="elevated"
       className="rounded-lg bg-light-surface border border-light-primary/25 shadow-[0_12px_32px_-12px_rgba(17,24,39,0.08)] p-gutter-lg flex flex-col gap-gutter-md"
     >
-      <header className="flex flex-col gap-gutter-xs">
-        <h2 className="font-headline text-title-lg text-light-on-surface text-balance">
-          How Much More Could Your Existing Clients Be Worth?
-        </h2>
-        <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
-          Adjust the sliders below to match your agency and see how much more
-          revenue you could generate by keeping your clients just{' '}
-          <span className="font-semibold text-light-primary tabular-nums">
-            {extraMonths} {extraMonths === 1 ? 'month' : 'months'}
-          </span>{' '}
-          longer.
-        </p>
+      <header className="flex items-start justify-between gap-gutter-md">
+        <div className="flex flex-col gap-gutter-xs">
+          <h2 className="font-headline text-title-lg text-light-on-surface text-balance">
+            How Much More Could Your Existing Clients Be Worth?
+          </h2>
+          <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
+            Adjust the sliders below to match your agency and see how much more
+            revenue you could generate by keeping your clients just{' '}
+            <span className="font-semibold text-light-primary tabular-nums">
+              {extraMonths} {extraMonths === 1 ? 'month' : 'months'}
+            </span>{' '}
+            longer.
+          </p>
+        </div>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close LTV calculator"
+            className="rounded-full p-1.5 -mt-1 -mr-1 text-light-on-surface-muted hover:bg-light-surface-subtle hover:text-light-on-surface cursor-pointer shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+          >
+            <span className="material-symbols-outlined text-title-lg">
+              close
+            </span>
+          </button>
+        )}
       </header>
 
       <div className="flex flex-col gap-3">

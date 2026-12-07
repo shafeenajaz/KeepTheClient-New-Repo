@@ -162,7 +162,7 @@ export function WorkflowBentoGrid({
             </div>
           </article>
 
-          {/* 03. Client Health Scores */}
+          {/* 03. Client Risk Reviews */}
           <article className="h-full rounded-lg bg-light-surface border border-light-outline shadow-[0_2px_10px_-4px_rgba(17,24,39,0.06)] p-gutter-lg flex flex-col justify-between gap-gutter-md">
             <div className="flex flex-col gap-gutter-sm">
               <div className="flex items-center justify-between gap-gutter-sm">
@@ -180,17 +180,24 @@ export function WorkflowBentoGrid({
               </div>
 
               <h4 className="font-headline text-title-lg text-light-on-surface">
-                Client Health Scores
+                Client Risk Reviews
               </h4>
 
               <p className="font-body text-body-sm text-light-on-surface-muted text-pretty">
-                Know which clients are happy, which need attention, and which
-                are at risk of leaving. Give your team enough time to intervene
-                before a cancellation request comes in.
+                We set up a simple review your account managers can run using
+                their client conversations and account notes. Your team knows
+                which clients need attention, what to do next, and who&apos;s
+                following up.
               </p>
             </div>
 
             <div className="rounded-md bg-light-surface-subtle border border-light-outline p-2.5 flex flex-col gap-1.5">
+              <div className="flex items-center justify-between px-1.5 pb-1 border-b border-light-outline/70">
+                <span className="font-label text-[11px] uppercase tracking-[0.04em] text-light-on-surface-muted">
+                  Example account review
+                </span>
+              </div>
+
               {SAMPLE_ACCOUNTS.map((account) => {
                 const dotClass =
                   account.tier === 'healthy'

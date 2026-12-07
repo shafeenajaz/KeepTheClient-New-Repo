@@ -49,8 +49,8 @@ Build a step-by-step process for managing every client from the day they sign to
 ### 02. Doubt Busting
 Clients often start having doubts long before they tell you they're unhappy. We give your team a process for identifying and addressing those doubts before they turn into cancellations.
 
-### 03. Client Health Scores
-Know which clients are happy, which need attention, and which are at risk of leaving. Give your team enough time to intervene before a cancellation request comes in.
+### 03. Client Risk Reviews
+We set up a simple review your account managers can run using their client conversations and account notes. Your team knows which clients need attention, what to do next, and who's following up.
 
 ### 04. Upsells & Account Expansion
 Give your team a process for identifying upsell opportunities, knowing when to pitch them, and closing more business with the clients you already have.

@@ -46,14 +46,34 @@ export function PlaybookDetailModal({
             <header className="flex items-start justify-between gap-gutter-md">
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm text-light-primary">
-                  Weekly Account Pulse · {account.retainer}
+                  Example account review · {account.retainer}
                 </span>
-                <h3
-                  id="playbook-modal-title"
-                  className="font-headline text-title-lg text-light-on-surface"
-                >
-                  {account.name}
-                </h3>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3
+                    id="playbook-modal-title"
+                    className="font-headline text-title-lg text-light-on-surface"
+                  >
+                    {account.name}
+                  </h3>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 font-label text-[11px] whitespace-nowrap ${
+                      account.tier === 'healthy'
+                        ? 'bg-light-primary-tint text-light-on-primary-tint'
+                        : account.tier === 'watch'
+                          ? 'bg-light-surface-muted text-light-on-surface'
+                          : 'bg-light-on-surface text-light-on-primary'
+                    }`}
+                  >
+                    {account.tier === 'healthy'
+                      ? 'Healthy'
+                      : account.tier === 'watch'
+                        ? 'Watch'
+                        : 'At Risk'}
+                  </span>
+                </div>
+                <span className="font-body text-body-sm text-light-on-surface-muted">
+                  Following up: {account.owner}
+                </span>
               </div>
               <button
                 type="button"
@@ -67,48 +87,21 @@ export function PlaybookDetailModal({
               </button>
             </header>
 
-            <div className="grid grid-cols-3 gap-gutter-sm">
-              <div className="rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-sm text-light-on-surface-muted">
-                  Delivery Pace
-                </span>
-                <span className="font-mono text-title-md text-light-on-surface tabular-nums">
-                  {account.deliveryPace} / 100
-                </span>
-              </div>
-              <div className="rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-sm text-light-on-surface-muted">
-                  ROI Perception
-                </span>
-                <span className="font-mono text-title-md text-light-primary tabular-nums">
-                  {account.roiPerception} / 100
-                </span>
-              </div>
-              <div className="rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-sm text-light-on-surface-muted">
-                  Sponsor Depth
-                </span>
-                <span className="font-mono text-title-md text-light-on-surface tabular-nums">
-                  {account.sponsorDepth} / 100
-                </span>
-              </div>
-            </div>
-
             <div className="flex flex-col gap-gutter-sm">
               <div className="rounded-md bg-light-surface-subtle border border-light-outline p-gutter-md flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm text-light-on-surface-muted">
-                  Latest Risk Signal
+                  What the account manager noticed
                 </span>
                 <p className="font-body text-body-sm text-light-on-surface">
-                  {account.signalNote}
+                  {account.noticed}
                 </p>
               </div>
               <div className="rounded-md bg-light-primary-tint border border-light-outline p-gutter-md flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm text-light-on-primary-tint">
-                  Recommended CS Playbook Move
+                  What they&apos;ll do next
                 </span>
                 <p className="font-body text-body-sm text-light-on-surface">
-                  {account.recommendedAction}
+                  {account.nextStep}
                 </p>
               </div>
             </div>

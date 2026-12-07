@@ -8,14 +8,10 @@ export interface SampleAccount {
   id: string;
   name: string;
   retainer: string;
-  statusLabel: string;
-  score: number;
   tier: 'healthy' | 'watch' | 'risk';
-  deliveryPace: number;
-  roiPerception: number;
-  sponsorDepth: number;
-  signalNote: string;
-  recommendedAction: string;
+  owner: string;
+  noticed: string;
+  nextStep: string;
 }
 
 export const SAMPLE_ACCOUNTS: SampleAccount[] = [
@@ -23,46 +19,33 @@ export const SAMPLE_ACCOUNTS: SampleAccount[] = [
     id: 'alderbrook',
     name: 'Alderbrook Health',
     retainer: '$8,500/mo',
-    statusLabel: 'Healthy · 94',
-    score: 94,
     tier: 'healthy',
-    deliveryPace: 96,
-    roiPerception: 95,
-    sponsorDepth: 91,
-    signalNote:
-      'Executive sponsor engaged in last 3 check-ins; Q2 deliverables shipped 4 days ahead of schedule.',
-    recommendedAction:
-      'Send Day 90 advocacy script to request video case study and peer introduction.',
+    owner: 'Sarah (Account Manager)',
+    noticed:
+      "Sponsor praised Q2 results on this week's call and mentioned planning an expansion next quarter.",
+    nextStep:
+      'Sarah to send a quick recap and ask for a testimonial while momentum is high.',
   },
   {
     id: 'vanguard',
     name: 'Vanguard Logistics',
     retainer: '$6,000/mo',
-    statusLabel: 'Watch · 71',
-    score: 71,
     tier: 'watch',
-    deliveryPace: 84,
-    roiPerception: 72,
-    sponsorDepth: 58,
-    signalNote:
-      'Primary marketing coordinator rescheduled last weekly call; VP sponsor has not joined in 21 days.',
-    recommendedAction:
-      'Deliver concise executive ROI recap ahead of Friday check-in and confirm VP attendance.',
+    owner: 'David (Account Manager)',
+    noticed:
+      "Marketing coordinator rescheduled the last weekly call, and the main decision-maker hasn't joined in three weeks.",
+    nextStep:
+      "David to send a concise ROI summary before Friday's check-in and confirm decision-maker attendance.",
   },
   {
     id: 'solstice',
     name: 'Solstice Retail',
     retainer: '$5,200/mo',
-    statusLabel: 'At Risk · 48',
-    score: 48,
     tier: 'risk',
-    deliveryPace: 68,
-    roiPerception: 46,
-    sponsorDepth: 32,
-    signalNote:
-      'Two missed check-ins and pushback on monthly creative scope velocity.',
-    recommendedAction:
-      'Trigger 14-day save sprint (Acknowledge & audit) and route 48-hour executive rescue brief.',
+    owner: 'Sarah (Account Manager)',
+    noticed: 'Missed two check-ins.',
+    nextStep:
+      'Account manager to reach out and ask if priorities have changed.',
   },
 ];
 

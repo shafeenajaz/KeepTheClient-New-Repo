@@ -8,6 +8,7 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { calculateLtvMetrics } from './components/LtvSimulator';
+import { LtvCalculatorModal } from './components/LtvCalculatorModal';
 import { MeetFounderSection } from './components/MeetFounderSection';
 import { PainPointsSection } from './components/PainPointsSection';
 import { PlaybookDetailModal } from './components/PlaybookDetailModal';
@@ -22,6 +23,7 @@ export default function App() {
   const [extraMonths, setExtraMonths] = useState(4);
   const [hasSimulated, setHasSimulated] = useState(false);
 
+  const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedAccount, setSelectedAccount] = useState<SampleAccount | null>(
     null
@@ -50,28 +52,8 @@ export default function App() {
 
       <main id="top" className="flex-1">
         <HeroSection
-          clients={clients}
-          retainer={retainer}
-          currentLifespan={currentLifespan}
-          extraMonths={extraMonths}
-          onClientsChange={(value) => {
-            setClients(value);
-            setHasSimulated(true);
-          }}
-          onRetainerChange={(value) => {
-            setRetainer(value);
-            setHasSimulated(true);
-          }}
-          onCurrentLifespanChange={(value) => {
-            setCurrentLifespan(value);
-            setHasSimulated(true);
-          }}
-          onExtraMonthsChange={(value) => {
-            setExtraMonths(value);
-            setHasSimulated(true);
-          }}
           onScheduleAuditClick={() => scrollToSection('audit')}
-          onReadMethodClick={() => scrollToSection('playbooks')}
+          onOpenCalculatorClick={() => setIsCalculatorOpen(true)}
         />
 
         <FounderProofSection />
@@ -96,6 +78,32 @@ export default function App() {
       </main>
 
       <Footer />
+
+      <LtvCalculatorModal
+        isOpen={isCalculatorOpen}
+        clients={clients}
+        retainer={retainer}
+        currentLifespan={currentLifespan}
+        extraMonths={extraMonths}
+        onClientsChange={(value) => {
+          setClients(value);
+          setHasSimulated(true);
+        }}
+        onRetainerChange={(value) => {
+          setRetainer(value);
+          setHasSimulated(true);
+        }}
+        onCurrentLifespanChange={(value) => {
+          setCurrentLifespan(value);
+          setHasSimulated(true);
+        }}
+        onExtraMonthsChange={(value) => {
+          setExtraMonths(value);
+          setHasSimulated(true);
+        }}
+        onClose={() => setIsCalculatorOpen(false)}
+        onBookAuditClick={() => setIsBookingOpen(true)}
+      />
 
       <PlaybookDetailModal
         account={selectedAccount}
